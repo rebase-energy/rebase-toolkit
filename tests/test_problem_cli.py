@@ -120,6 +120,15 @@ class FakeClient:
         error.status_code = 404
         return error
 
+    def register_problem(self, name: str, **payload: Any) -> dict[str, Any]:
+        fingerprint = problem_fingerprint(payload["spec"])
+        self.registrations = getattr(self, "registrations", []) + [{"name": name, **payload}]
+        if self.registered and self.versions[-1]["fingerprint"] == fingerprint:
+            return {"problem": {"name": name}, "version": self.versions[-1], "created": False}
+        self.registered = True
+        self.versions.append({"version_number": len(self.versions) + 1, "fingerprint": fingerprint})
+        return {"problem": {"name": name}, "version": self.versions[-1], "created": True}
+
     def get_problem(self, name: str) -> dict[str, Any]:
         if not self.registered:
             raise self._missing()
@@ -187,7 +196,7 @@ class TestCheck:
     def test_unregistered_is_a_warning_not_a_failure(self) -> None:
         report = problem_cli.run_check("icing-no:odal", client=FakeClient(registered=False), framework=fake_framework())
         assert _statuses(report)["registration"] == "warn"
-        assert "rebase deploy" in next(c["detail"] for c in report["checks"] if c["check"] == "registration")
+        assert "rebase problem register" in next(c["detail"] for c in report["checks"] if c["check"] == "registration")
         assert report["ok"] is True
 
     def test_drifted_spec_fails_registration(self) -> None:
@@ -366,6 +375,20 @@ class TestCommands:
 
         assert cli.main(["problem", "check", "icing-no:odal", "--json"]) == 0
         assert '"leak check"' in capsys.readouterr().out
+
+    def test_register_then_check_is_green(self, wired, capsys) -> None:
+        cli, client, _ = wired
+        client.registered, client.versions = False, []
+        assert cli.main(["problem", "check", "icing-no:odal", "--no-leak-check", "--json"]) == 0
+        assert "`rebase problem register` registers it" in capsys.readouterr().out
+        assert cli.main(["problem", "register", "/staged/icing-no:odal"]) == 0
+        out = capsys.readouterr().out
+        assert "Registered icing-no:odal as v1" in out
+        assert client.registrations[-1]["source"]["reference"] == "/staged/icing-no:odal"
+        assert cli.main(["problem", "register", "/staged/icing-no:odal"]) == 0
+        assert "Already registered icing-no:odal as v1" in capsys.readouterr().out
+        assert cli.main(["problem", "check", "icing-no:odal", "--no-leak-check", "--json"]) == 0
+        assert '"registered as v1 (latest)"' in capsys.readouterr().out
 
     def test_check_exit_code_on_failure(self, wired, monkeypatch: pytest.MonkeyPatch) -> None:
         cli, client, _ = wired

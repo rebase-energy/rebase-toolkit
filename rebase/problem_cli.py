@@ -91,7 +91,9 @@ def registration_check(problem: Problem, spec: dict[str, Any], *, client: Any) -
         versions = client.list_problem_versions(problem.name)
     except RebaseError as exc:
         if getattr(exc, "status_code", None) == 404:
-            return Check("registration", "warn", f"{problem.name} is not registered; `rebase deploy` registers it")
+            return Check(
+                "registration", "warn", f"{problem.name} is not registered; `rebase problem register` registers it"
+            )
         return Check("registration", "warn", f"platform unreachable: {exc}")
     except Exception as exc:  # noqa: BLE001 - a check reports, it does not crash
         return Check("registration", "warn", f"platform unreachable: {exc}")
@@ -103,7 +105,7 @@ def registration_check(problem: Problem, spec: dict[str, Any], *, client: Any) -
             "registration",
             "fail",
             f"no registered version has this spec (latest is v{latest_no}); "
-            "the local definition drifted, `rebase deploy` mints the next version",
+            "the local definition drifted, `rebase problem register` mints the next version",
         )
     number = matching[0].get("version_number")
     if latest.get("fingerprint") == fingerprint:
@@ -452,6 +454,31 @@ def run_submit(
     return report
 
 
+def run_register(name: str, *, client: Any, framework: Any) -> dict[str, Any]:
+    """Register ``name`` (a registered name or a manifest reference) with the active workspace.
+
+    Idempotent: an unchanged spec returns the existing version, a changed one mints the next.
+    A manifest reference is recorded in the version's source so the leaderboard can say
+    where the data lives.
+    """
+    problem, loaded = load_problem(name, client=client, framework=framework)
+    spec = problem_spec(loaded)
+    source: dict[str, Any] = {
+        "framework": getattr(framework, "__name__", "sdflow"),
+        "framework_version": _framework_version(framework),
+    }
+    if is_manifest_reference(name):
+        source["reference"] = name
+    result = client.register_problem(problem.name, spec=spec, description=spec.get("description"), source=source)
+    version = result.get("version") or {}
+    return {
+        "problem": problem.name,
+        "created": bool(result.get("created")),
+        "version_number": version.get("version_number"),
+        "fingerprint": problem_fingerprint(spec),
+    }
+
+
 # -- commands --------------------------------------------------------------------------------------
 
 
@@ -463,12 +490,28 @@ def register(
     print_json: Callable[[Any], None],
     table_factory: Callable[[str], Table] | None = None,
 ) -> None:
-    """Attach the three commands to ``rebase problem``; ``cli.py`` calls this once."""
+    """Attach the ``register``, ``check``, ``plot`` and ``submit`` commands to ``rebase problem``."""
 
     def _table(title: str) -> Table:
         if table_factory is not None:
             return table_factory(title)
         return Table(title=title, box=box.ASCII, show_header=True)
+
+    @app.command("register")
+    def problem_register_command(
+        name: Annotated[str, typer.Argument(help="Problem name or manifest reference (`rb://dataset/o/n:v`).")],
+        json_output: Annotated[bool, typer.Option("--json", "-j", help="Print machine-readable JSON output.")] = False,
+    ) -> None:
+        """Register a problem's spec with the workspace; an unchanged spec is a no-op."""
+        report = run_register(name, client=client_factory(), framework=framework_module())
+        if json_output:
+            print_json(report)
+            return
+        verb = "Registered" if report["created"] else "Already registered"
+        console.print(
+            f"[rebase.success]{verb}[/rebase.success] [rebase.value]{report['problem']}[/rebase.value] "
+            f"as v{report['version_number']} (spec {report['fingerprint'][:12]})."
+        )
 
     @app.command("check")
     def problem_check_command(
