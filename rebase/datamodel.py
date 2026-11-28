@@ -48,8 +48,6 @@ import typing
 from pathlib import Path
 from typing import Any
 
-import requests
-
 DEFAULT_PLATFORM_API = "https://api-v3.rebase.energy/platform/v3"
 _SPEC = "rebase"
 _TYPE = "__rebase_type__"
@@ -752,6 +750,9 @@ class Workspace:
         self._headers = {"Authorization": f"ApiKey {key}"}
 
     def call(self, method: str, path: str, **kwargs: Any) -> Any:
+        # Imported here: reading, writing and comparing models needs nothing beyond the standard library.
+        import requests
+
         try:
             response = requests.request(method, f"{self.base}{path}", headers=self._headers, timeout=60, **kwargs)
         except requests.RequestException as exc:
