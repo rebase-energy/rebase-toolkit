@@ -4138,6 +4138,10 @@ class Client:
             expected="GitLab promotion MR response",
         )
 
+    def github_datamodel_status(self) -> dict[str, Any]:
+        """How `datamodel.py` in the workspace's repository stands against its model on the Rebase Platform."""
+        return self._request_dict("GET", "/integrations/github/datamodel", expected="data model status response")
+
     def list_github_repo_connections(self, *, project_id: str | None = None) -> list[dict[str, Any]]:
         params = {"project_id": project_id} if project_id else {}
         return self._request_list(

@@ -39,7 +39,9 @@
   dropped field keeps its stored values, and a type the file leaves out stays unless
   `--prune`. Records are never rewritten. A model file is parsed, never run: only
   record-type classes with fields written out as plain values are accepted. A field
-  renamed in the file is a drop and an add: there is no rename yet.
+  renamed in the file is a drop and an add: there is no rename yet. `rebase datamodel status`
+  asks the toolkit how `datamodel.py` in the workspace's own repository stands against
+  the workspace (it needs a toolkit that serves `/integrations/github/datamodel`).
 - **`Function.map(..., priority=...)` and `step.map(..., priority=...)` run one map at
   another priority.** `"batch"`, `"standard"` or `"interactive"` overrides the declared
   priority for that map only, and `None` (the default) keeps it. The value is checked before

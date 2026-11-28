@@ -5059,6 +5059,38 @@ def datamodel_plan(
     raise typer.Exit(code=2)
 
 
+_DATAMODEL_STATES = {
+    "no_file": "The repository has no model file.",
+    "no_key": "The workspace has no platform key to compare with.",
+    "invalid": "The file is not a data model.",
+    "in_sync": "The repository and the workspace hold the same model.",
+    "differs": "The workspace differs from the repository.",
+    "failed": "The workspace's model could not be read.",
+}
+
+
+@datamodel_app.command("status")
+def datamodel_status() -> None:
+    """Compare the model file in the workspace's repository with the workspace. Changes nothing.
+
+    Asks the toolkit, which reads `datamodel.py` on the repository's default branch and
+    the workspace's model with the workspace's own platform key. Exits 0 when they are
+    the same model, 2 when they differ, 1 when the comparison could not be made.
+    """
+    status = Client().github_datamodel_status()
+    state = str(status.get("state"))
+    where = f"{status.get('repo')}@{status.get('ref')}:{status.get('path')}"
+    console.print(f"{where}: {_DATAMODEL_STATES.get(state, state)}", markup=False)
+    if status.get("error"):
+        console.print(str(status["error"]), markup=False)
+    for line in status.get("changes") or []:
+        console.print(line, markup=False)
+    for problem in status.get("problems") or []:
+        console.print(f"cannot be applied: {problem}", markup=False)
+    if state != "in_sync":
+        raise typer.Exit(code=2 if state == "differs" else 1)
+
+
 @datamodel_app.command("apply")
 def datamodel_apply(
     file: Annotated[Path, typer.Argument(help="The model file.")] = Path("datamodel.py"),
