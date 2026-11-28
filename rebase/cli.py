@@ -4994,6 +4994,134 @@ app.add_typer(dataset_app, name="dataset")
 app.add_typer(problem_app, name="problem")
 
 
+datamodel_app = typer.Typer(
+    add_completion=False,
+    cls=AlphabeticalTyperGroup,
+    help="Keep a workspace's data model as a Python file.",
+    no_args_is_help=True,
+    rich_markup_mode="rich",
+)
+
+
+@datamodel_app.command("pull")
+def datamodel_pull(
+    out: Annotated[Path, typer.Option("--out", "-o", help="The file to write.")] = Path("datamodel.py"),
+    force: Annotated[bool, typer.Option("--force", "-f", help="Replace the file if it exists.")] = False,
+) -> None:
+    """Write the workspace's data model as a Python file: one class per record type.
+
+    Reads the workspace that REBASE_PLATFORM_API_KEY is bound to and changes nothing in it.
+    """
+    from rebase import datamodel
+
+    if out.exists() and not force:
+        error_console.print(f"{out} exists. Pass --force to replace it.", style="rebase.error", markup=False)
+        raise typer.Exit(code=1)
+    try:
+        model = datamodel.fetch_model()
+        text = datamodel.render_model(model)
+        out.write_text(text, encoding="utf-8")
+        # The file is only worth keeping if it reads back as the model it came from.
+        drift = datamodel.diff_models(datamodel.load_model(out), model)
+    except datamodel.DataModelError as exc:
+        error_console.print(str(exc), style="rebase.error", markup=False)
+        raise typer.Exit(code=1) from None
+    if drift:
+        error_console.print(f"{out} does not read back as the workspace's model:", style="rebase.error", markup=False)
+        for line in drift:
+            error_console.print(f"  {line}", markup=False)
+        raise typer.Exit(code=1)
+    console.print(f"{len(model)} record types written to {out}")
+
+
+@datamodel_app.command("plan")
+def datamodel_plan(
+    file: Annotated[Path, typer.Argument(help="The model file.")] = Path("datamodel.py"),
+) -> None:
+    """Say what the file would change in the workspace. Changes nothing.
+
+    Exits 0 when the file and the workspace hold the same model, 2 when they differ.
+    """
+    from rebase import datamodel
+
+    try:
+        changes = datamodel.diff_models(datamodel.load_model(file), datamodel.fetch_model())
+    except (datamodel.DataModelError, OSError) as exc:
+        error_console.print(str(exc), style="rebase.error", markup=False)
+        raise typer.Exit(code=1) from None
+    if not changes:
+        console.print(f"No changes: {file} and the workspace hold the same model.")
+        return
+    for line in changes:
+        console.print(line, markup=False)
+    removals = sum(line.startswith("-") for line in changes)
+    console.print(f"{len(changes)} changes, {removals} of them removals.")
+    raise typer.Exit(code=2)
+
+
+@datamodel_app.command("apply")
+def datamodel_apply(
+    file: Annotated[Path, typer.Argument(help="The model file.")] = Path("datamodel.py"),
+    yes: Annotated[bool, typer.Option("--yes", "-y", help="Apply without asking.")] = False,
+    prune: Annotated[
+        bool,
+        typer.Option("--prune", "-p", help="Also delete record types the file leaves out (never one with records)."),
+    ] = False,
+) -> None:
+    """Make the workspace's data model the file's: create and update record types.
+
+    Shows the changes and where they will land, then asks. Records are never rewritten:
+    a field that is dropped keeps its stored values, hidden, and a type the file leaves
+    out stays unless --prune.
+    """
+    from rebase import datamodel
+
+    try:
+        workspace = datamodel.Workspace()
+        wanted = datamodel.load_model(file)
+        live = workspace.model()
+        steps, problems = datamodel.plan_apply(wanted, live, prune=prune)
+        changes = datamodel.diff_models(wanted, live)
+        if not prune:
+            changes = [line for line in changes if not line.startswith("- type ")]
+        where = f"workspace {workspace.identity()} at {workspace.base}"
+    except (datamodel.DataModelError, OSError) as exc:
+        error_console.print(str(exc), style="rebase.error", markup=False)
+        raise typer.Exit(code=1) from None
+    if problems:
+        error_console.print("Cannot apply:", style="rebase.error")
+        for problem in problems:
+            error_console.print(f"  {problem}", markup=False)
+        raise typer.Exit(code=1)
+    if not steps:
+        console.print(f"No changes: {file} and the {where} hold the same model.", markup=False)
+        return
+    for line in changes:
+        console.print(line, markup=False)
+    console.print(f"{len(steps)} requests to the {where}:", markup=False)
+    for step in steps:
+        console.print(f"  {step.summary}", markup=False)
+    if not yes and not typer.confirm("Apply?"):
+        raise typer.Exit(code=1)
+    try:
+        left = datamodel.apply_model(
+            wanted, workspace, prune=prune, on_step=lambda step: console.print(f"{step.summary} ...", markup=False)
+        )
+    except datamodel.DataModelError as exc:
+        error_console.print(str(exc), style="rebase.error", markup=False)
+        error_console.print("Earlier requests were applied. Fix the file and apply again.", markup=False)
+        raise typer.Exit(code=1) from None
+    if left:
+        error_console.print("Applied, but the workspace still differs from the file:", style="rebase.error")
+        for line in left:
+            error_console.print(f"  {line}", markup=False)
+        raise typer.Exit(code=1)
+    console.print(f"Applied: the workspace holds the model in {file}.", markup=False)
+
+
+app.add_typer(datamodel_app, name="datamodel")
+
+
 @api_key_app.command("list")
 def api_key_list_command(
     json_output: Annotated[bool, typer.Option("--json", "-j", help="Print machine-readable JSON output.")] = False,
