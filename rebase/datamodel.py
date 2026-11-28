@@ -7,7 +7,8 @@ directions between them:
 
 - ``render_model`` writes the Python file for a model read from the platform
   (``rebase datamodel pull``);
-- ``load_model`` reads a Python file back into the platform's JSON;
+- ``load_model`` reads a Python file back into the platform's JSON, by parsing it:
+  a model file is never run, so one that came from a repository is safe to read;
 - ``diff_models`` says what applying a file would change (``rebase datamodel plan``);
 - ``apply_model`` makes the workspace hold the file's model (``rebase datamodel apply``).
 
@@ -37,16 +38,13 @@ two ends of a connecting type (``between``) or a computed total (``total``).
 
 from __future__ import annotations
 
+import ast
 import dataclasses
-import importlib.util
 import json
 import keyword
 import os
 import re
-import sys
-import types
 import typing
-from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -215,16 +213,32 @@ def total(sum: str) -> Any:  # noqa: A002 - the platform's own word for it
 
 
 # ---- Reading a model file ----------------------------------------------------------------------------------------
+#
+# A model file is read, never run. It is parsed and only what a model is made of is
+# accepted: record-type classes whose body is annotated fields assigned one of the
+# helpers above, with plain literals as arguments. That keeps a file a description
+# rather than a program, and lets a server read a file from a repository without
+# executing code it was sent.
 
-_VALUE_TYPES: dict[Any, str] = {
-    str: "text",
-    float: "number",
-    int: "number",
-    bool: "boolean",
-    date: "date",
-    datetime: "timestamp",
-    Geometry: "geometry",
+_VALUE_TYPES = {
+    "str": "text",
+    "float": "number",
+    "int": "number",
+    "bool": "boolean",
+    "date": "date",
+    "datetime": "timestamp",
+    "Geometry": "geometry",
 }
+_HELPERS = ("field", "select", "link", "links", "part", "parts", "between", "total")
+_HELPER_POSITIONAL = {"select": ("title", "options"), "total": ("sum",)}
+_HELPER_KEYWORDS = {
+    "field": {"description", "locked", "inherit", "slug"},
+    "select": {"description", "locked", "inherit", "slug"},
+    "link": {"description", "locked", "targets", "slug"},
+    "between": {"directed", "ends", "description", "locked", "targets", "slug"},
+    "total": set(),
+}
+_TYPE_KEYWORDS = {"singular", "plural", "icon", "description", "standard", "template_version", "active"}
 
 
 def _attribute(**given: Any) -> dict[str, Any]:
@@ -245,122 +259,239 @@ def _attribute(**given: Any) -> dict[str, Any]:
     }
 
 
-def _members(hint: Any) -> list[Any]:
-    """The alternatives of ``A | B``; a plain type is its own only alternative."""
-    if typing.get_origin(hint) in (types.UnionType, typing.Union):
-        return list(typing.get_args(hint))
-    return [hint]
+class _Reader:
+    """One model file being read: its source, and where in it a complaint points."""
 
-
-def _targets(hint: Any, where: str) -> list[str] | None:
-    """The record types an annotation names, by slug; None for ``Record`` (any type)."""
-    slugs: list[str] = []
-    for member in _members(hint):
-        if member is Record:
-            return None
-        declared = getattr(member, _TYPE, None)
-        if declared is None:
-            raise DataModelError(f"{where}: {member!r} is not a record type; a link holds classes declared here")
-        slugs.append(declared["name"])
-    return slugs
-
-
-def _read_attribute(owner: str, name: str, hint: Any, spec: dict[str, Any]) -> dict[str, Any]:
-    where = f"{owner}.{name}"
-    slug = spec.get("slug") or name
-    members = _members(hint)
-    optional = type(None) in members
-    inner = [m for m in members if m is not type(None)]
-    common = {"slug": slug, "title": spec["title"], "description": spec.get("description"), "locked": spec["locked"]}
-
-    if spec["kind"] in ("value", "select"):
-        if len(inner) != 1 or inner[0] not in _VALUE_TYPES:
-            raise DataModelError(
-                f"{where}: a field is annotated str, float, bool, date, datetime or Geometry, with | None when optional"
-            )
-        if spec["kind"] == "select":
-            if inner[0] is not str:
-                raise DataModelError(f"{where}: a select is annotated str")
-            return _attribute(
-                **common, type="select", required=not optional, options=spec["options"], inherit=spec["inherit"]
-            )
-        return _attribute(**common, type=_VALUE_TYPES[inner[0]], required=not optional, inherit=spec["inherit"])
-
-    if spec["kind"] == "link":
-        if spec["many"]:
-            if typing.get_origin(hint) is not list:
-                raise DataModelError(f"{where}: links and parts are annotated list[...]")
-            (held,) = typing.get_args(hint)
-            targets = spec["targets"] if spec["targets"] is not None else _targets(held, where)
-            return _attribute(**common, type="objects", targets=targets, relation=spec["relation"])
-        union = inner[0] if len(inner) == 1 else typing.Union[tuple(inner)]  # noqa: UP007 - built from a list
-        targets = spec["targets"] if spec["targets"] is not None else _targets(union, where)
-        return _attribute(**common, type="object", required=not optional, targets=targets, relation=spec["relation"])
-
-    # between
-    if typing.get_origin(hint) is not tuple or len(typing.get_args(hint)) != 2:
-        raise DataModelError(f"{where}: between is annotated tuple[A, B]")
-    first, second = typing.get_args(hint)
-    if spec["ends"] is None:
-        targets = spec["targets"] if spec["targets"] is not None else _targets(first, where)
-        return _attribute(**common, type="between", required=True, targets=targets, directed=spec["directed"])
-    ends = [
-        {"title": title, "targets": _targets(side, where)}
-        for title, side in zip(spec["ends"], (first, second), strict=True)
-    ]
-    return _attribute(
-        **common, type="between", required=True, targets=spec["targets"], directed=spec["directed"], ends=ends
-    )
-
-
-def model_of(classes: list[type]) -> list[dict[str, Any]]:
-    """The platform's JSON for record-type classes, in the order given."""
-    model = []
-    namespace = {cls.__name__: cls for cls in classes}
-    for cls in classes:
-        declared = dict(getattr(cls, _TYPE))
+    def __init__(self, source: str, filename: str) -> None:
+        self.filename = filename
         try:
-            hints = typing.get_type_hints(cls, localns=namespace)
-        except NameError as exc:
-            raise DataModelError(
-                f"{cls.__name__}: {exc}; a link holds a record type declared in the same file"
-            ) from exc
-        attributes, stats = [], []
-        for f in dataclasses.fields(cls):
-            spec = f.metadata.get(_SPEC)
-            if spec is None:
-                raise DataModelError(f"{cls.__name__}.{f.name}: assign field(), select(), a link helper or total()")
-            if spec["kind"] == "total":
-                stats.append({"name": f.name, "sum": spec["sum"]})
-            else:
-                attributes.append(_read_attribute(cls.__name__, f.name, hints[f.name], spec))
-        model.append({**declared, "attributes": attributes, "stats": stats})
-    return model
+            self.tree = ast.parse(source, filename=filename)
+        except SyntaxError as exc:
+            raise DataModelError(f"{filename}:{exc.lineno}: {exc.msg}") from exc
+        # What each helper is called here: `from rebase.datamodel import field as f`.
+        self.helpers: dict[str, str] = {}
+        self.modules: set[str] = set()
+        for node in self.tree.body:
+            if isinstance(node, ast.ImportFrom) and node.module == "rebase.datamodel":
+                for alias in node.names:
+                    self.helpers[alias.asname or alias.name] = alias.name
+            elif isinstance(node, ast.Import):
+                for alias in node.names:
+                    if alias.name == "rebase.datamodel" and alias.asname:
+                        self.modules.add(alias.asname)
+
+    def fail(self, node: ast.AST, message: str) -> typing.NoReturn:
+        raise DataModelError(f"{self.filename}:{getattr(node, 'lineno', '?')}: {message}")
+
+    def helper(self, func: ast.expr) -> str | None:
+        """Which of this module's helpers a call names, if any."""
+        if isinstance(func, ast.Name):
+            return self.helpers.get(func.id)
+        if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id in self.modules:
+            return func.attr
+        return None
+
+    def literal(self, node: ast.expr, what: str) -> Any:
+        try:
+            return ast.literal_eval(node)
+        except ValueError:
+            self.fail(node, f"{what} must be written out as a plain value, not computed")
+
+    def arguments(self, call: ast.Call, what: str) -> tuple[list[Any], dict[str, Any]]:
+        if any(isinstance(a, ast.Starred) for a in call.args) or any(k.arg is None for k in call.keywords):
+            self.fail(call, f"{what}: arguments are written out one by one, without * or **")
+        positional = [self.literal(a, what) for a in call.args]
+        keywords = {str(k.arg): self.literal(k.value, f"{what}: {k.arg}") for k in call.keywords}
+        return positional, keywords
+
+    # -- annotations
+
+    def alternatives(self, node: ast.expr) -> list[str | None]:
+        """The names an annotation offers: ``A | B | None`` -> ``["A", "B", None]``."""
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.BitOr):
+            return self.alternatives(node.left) + self.alternatives(node.right)
+        if isinstance(node, ast.Constant) and node.value is None:
+            return [None]
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):  # a quoted forward reference
+            try:
+                return self.alternatives(ast.parse(node.value, mode="eval").body)
+            except SyntaxError:
+                self.fail(node, f"{node.value!r} is not a type")
+        if isinstance(node, ast.Name):
+            return [node.id]
+        if isinstance(node, ast.Attribute):  # datetime.date
+            return [node.attr]
+        self.fail(node, "an annotation is a type, a union of types with |, list[...] or tuple[A, B]")
+
+    def subscript(self, node: ast.expr, container: str) -> ast.expr | None:
+        """The inside of ``list[...]`` or ``tuple[...]``, when the annotation is one."""
+        if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name) and node.value.id == container:
+            return node.slice
+        return None
+
+    def targets(self, names: list[str | None], slugs: dict[str, str], node: ast.AST, where: str) -> list[str] | None:
+        """The record types an annotation names, by slug; None for ``Record`` (any type)."""
+        out: list[str] = []
+        for name in names:
+            if name == "Record":
+                return None
+            if name is None or name not in slugs:
+                self.fail(node, f"{where}: {name} is not a record type declared in this file")
+            out.append(slugs[name])
+        return out
+
+    # -- one attribute
+
+    def attribute(self, owner: str, stmt: ast.AnnAssign, slugs: dict[str, str]) -> tuple[str, dict[str, Any]]:
+        """``("attribute", {...})`` or ``("total", {...})`` for one line of a class."""
+        name = stmt.target.id if isinstance(stmt.target, ast.Name) else "?"
+        where = f"{owner}.{name}"
+        call = stmt.value
+        helper = self.helper(call.func) if isinstance(call, ast.Call) else None
+        if not isinstance(call, ast.Call) or helper not in _HELPERS:
+            self.fail(
+                stmt,
+                f"{where}: assign field(), select(), link(), links(), part(), parts(), between() or total(), "
+                "imported from rebase.datamodel",
+            )
+        positional, keywords = self.arguments(call, where)
+        names = _HELPER_POSITIONAL.get(helper, ("title",))
+        if len(positional) > len(names):
+            self.fail(call, f"{where}: {helper}() takes {', '.join(names)} and keywords")
+        given = dict(zip(names, positional, strict=False)) | keywords
+        allowed = _HELPER_KEYWORDS["link" if helper in ("link", "links", "part", "parts") else helper]
+        unknown = set(given) - allowed - set(names)
+        missing = [n for n in names if n not in given]
+        if unknown or missing:
+            problem = f"does not take {', '.join(sorted(unknown))}" if unknown else f"needs {', '.join(missing)}"
+            self.fail(call, f"{where}: {helper}() {problem}")
+
+        if helper == "total":
+            return "total", {"name": name, "sum": given["sum"]}
+
+        annotation = stmt.annotation
+        common = {
+            "slug": given.get("slug") or name,
+            "title": given["title"],
+            "description": given.get("description"),
+            "locked": given.get("locked", False),
+        }
+        if helper in ("field", "select"):
+            names_ = self.alternatives(annotation)
+            inner = [n for n in names_ if n is not None]
+            if len(inner) != 1 or inner[0] not in _VALUE_TYPES:
+                self.fail(
+                    stmt,
+                    f"{where}: a field is annotated str, float, bool, date, datetime or Geometry, "
+                    "with | None when optional",
+                )
+            required = None not in names_
+            inherit = given.get("inherit", False)
+            if helper == "select":
+                if inner[0] != "str":
+                    self.fail(stmt, f"{where}: a select is annotated str")
+                return "attribute", _attribute(
+                    **common, type="select", required=required, options=given["options"], inherit=inherit
+                )
+            return "attribute", _attribute(**common, type=_VALUE_TYPES[inner[0]], required=required, inherit=inherit)
+
+        spelled = given.get("targets")
+        if helper in ("link", "links", "part", "parts"):
+            relation = "part" if helper.startswith("part") else "reference"
+            if helper.endswith("s"):
+                held = self.subscript(annotation, "list")
+                if held is None:
+                    self.fail(stmt, f"{where}: {helper}() is annotated list[...]")
+                targets = spelled if spelled is not None else self.targets(self.alternatives(held), slugs, stmt, where)
+                return "attribute", _attribute(**common, type="objects", targets=targets, relation=relation)
+            names_ = self.alternatives(annotation)
+            inner = [n for n in names_ if n is not None]
+            targets = spelled if spelled is not None else self.targets(list(inner), slugs, stmt, where)
+            return "attribute", _attribute(
+                **common, type="object", required=None not in names_, targets=targets, relation=relation
+            )
+
+        sides = self.subscript(annotation, "tuple")
+        if not isinstance(sides, ast.Tuple) or len(sides.elts) != 2:
+            self.fail(stmt, f"{where}: between() is annotated tuple[A, B]")
+        first, second = sides.elts
+        directed = given.get("directed", False)
+        if given.get("ends") is None:
+            targets = spelled if spelled is not None else self.targets(self.alternatives(first), slugs, stmt, where)
+            return "attribute", _attribute(**common, type="between", required=True, targets=targets, directed=directed)
+        if len(given["ends"]) != 2:
+            self.fail(call, f"{where}: ends names the two positions")
+        ends = [
+            {"title": title, "targets": self.targets(self.alternatives(side), slugs, stmt, where)}
+            for title, side in zip(given["ends"], (first, second), strict=True)
+        ]
+        return "attribute", _attribute(
+            **common, type="between", required=True, targets=spelled, directed=directed, ends=ends
+        )
+
+    # -- the file
+
+    def model(self) -> list[dict[str, Any]]:
+        declared: list[tuple[ast.ClassDef, dict[str, Any]]] = []
+        for node in self.tree.body:
+            if not isinstance(node, ast.ClassDef):
+                continue
+            calls = [d for d in node.decorator_list if isinstance(d, ast.Call) and self.helper(d.func) == "record_type"]
+            if not calls:
+                continue
+            positional, keywords = self.arguments(calls[0], f"{node.name}: record_type()")
+            unknown = set(keywords) - _TYPE_KEYWORDS - {"slug"}
+            if len(positional) > 1 or unknown:
+                self.fail(calls[0], f"{node.name}: record_type() takes the slug and keywords, not {sorted(unknown)}")
+            slug = positional[0] if positional else keywords.get("slug")
+            if not isinstance(slug, str) or "singular" not in keywords or "plural" not in keywords:
+                self.fail(calls[0], f"{node.name}: record_type() needs the slug, singular and plural")
+            standard = keywords.get("standard")
+            declared.append(
+                (
+                    node,
+                    {
+                        "name": slug,
+                        "singular": keywords["singular"],
+                        "plural": keywords["plural"],
+                        "description": keywords.get("description"),
+                        "icon": keywords.get("icon"),
+                        "kind": "standard" if standard else "custom",
+                        "template": standard,
+                        "template_version": keywords.get("template_version"),
+                        "active": keywords.get("active", True),
+                    },
+                )
+            )
+        slugs = {node.name: head["name"] for node, head in declared}
+        model = []
+        for node, head in declared:
+            attributes, stats = [], []
+            for stmt in node.body:
+                if isinstance(stmt, ast.Pass) or (
+                    isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Constant)  # a docstring
+                ):
+                    continue
+                if not isinstance(stmt, ast.AnnAssign) or stmt.value is None:
+                    self.fail(stmt, f"{node.name}: a record type holds fields only, each `name: type = helper(...)`")
+                kind, read = self.attribute(node.name, stmt, slugs)
+                (stats if kind == "total" else attributes).append(read)
+            model.append({**head, "attributes": attributes, "stats": stats})
+        return model
+
+
+def load_model_source(source: str, *, filename: str = "datamodel.py") -> list[dict[str, Any]]:
+    """Read a model file's text: the record types it declares, as the platform's JSON, in file order.
+
+    The text is parsed, not run, so it is safe to read a file that came from somewhere else.
+    """
+    return _Reader(source, filename).model()
 
 
 def load_model(path: str | Path) -> list[dict[str, Any]]:
     """Read a model file: the record types it declares, as the platform's JSON, in file order."""
     path = Path(path)
-    name = f"_rebase_datamodel_{abs(hash(str(path.resolve())))}"
-    spec = importlib.util.spec_from_file_location(name, path)
-    if spec is None or spec.loader is None:
-        raise DataModelError(f"{path}: not a Python file")
-    module = importlib.util.module_from_spec(spec)
-    # Present while it runs: dataclasses look their module up to resolve annotations.
-    sys.modules[name] = module
-    try:
-        try:
-            spec.loader.exec_module(module)
-        except DataModelError:
-            raise
-        except Exception as exc:  # the file is the user's own code: any mistake in it is reported, not thrown
-            line = exc.__traceback__.tb_next.tb_lineno if exc.__traceback__ and exc.__traceback__.tb_next else None
-            at = f"{path}:{line}" if line else str(path)
-            raise DataModelError(f"{at}: {type(exc).__name__}: {exc}") from exc
-        classes = [v for v in vars(module).values() if isinstance(v, type) and _TYPE in vars(v)]
-        return model_of(classes)
-    finally:
-        sys.modules.pop(name, None)
+    return load_model_source(path.read_text(encoding="utf-8"), filename=str(path))
 
 
 # ---- Writing a model file ----------------------------------------------------------------------------------------

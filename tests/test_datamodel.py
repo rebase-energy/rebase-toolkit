@@ -245,7 +245,7 @@ def test_a_mistake_in_the_file_is_reported_with_its_line(tmp_path: Path) -> None
         encoding="utf-8",
     )
 
-    with pytest.raises(DataModelError, match=r"datamodel\.py:\d+: NameError: name 'select' is not defined"):
+    with pytest.raises(DataModelError, match=r"datamodel\.py:5: Unit\.fuel: assign field\(\), select\(\)"):
         load_model(path)
 
 
@@ -344,3 +344,35 @@ def test_what_no_request_can_do_stops_the_apply() -> None:
     ]
     with pytest.raises(DataModelError, match="cannot apply"):
         apply_model(wanted, FakeWorkspace(live))
+
+
+def test_a_file_is_read_without_being_run(tmp_path: Path) -> None:
+    marker = tmp_path / "ran"
+    path = tmp_path / "datamodel.py"
+    path.write_text(
+        "from pathlib import Path\n"
+        "from rebase.datamodel import field, record_type\n\n"
+        f"Path({str(marker)!r}).write_text('x')\n\n"
+        '@record_type("units", singular="Unit", plural="Units")\n'
+        "class Unit:\n"
+        '    duid: str = field("Unit code")\n',
+        encoding="utf-8",
+    )
+
+    assert [t["name"] for t in load_model(path)] == ["units"]
+    assert not marker.exists()
+
+
+def test_a_computed_value_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "datamodel.py"
+    path.write_text(
+        "from rebase.datamodel import field, record_type\n\n"
+        'TITLE = "Unit code"\n\n'
+        '@record_type("units", singular="Unit", plural="Units")\n'
+        "class Unit:\n"
+        "    duid: str = field(TITLE)\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(DataModelError, match=r"datamodel\.py:7: Unit\.duid must be written out as a plain value"):
+        load_model(path)
