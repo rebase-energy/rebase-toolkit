@@ -4935,12 +4935,27 @@ def problem_scores_command(
         str | None, typer.Option("--split", "-s", help="Only this split, e.g. validation or holdout.")
     ] = None,
     model: Annotated[str | None, typer.Option("--model", "-m", help="Only this model name.")] = None,
+    plot: Annotated[
+        bool, typer.Option("--plot", "-p", help="Draw the scores as bars against the reference scores.")
+    ] = False,
     json_output: Annotated[bool, typer.Option("--json", "-j", help="Print machine-readable JSON output.")] = False,
 ) -> None:
     """The leaderboard of a problem version: recorded backtest scores, best per model and split."""
-    scores = Client().list_problem_scores(name, version=version, split=split, model=model, best=not all_runs)
+    client = Client()
+    scores = client.list_problem_scores(name, version=version, split=split, model=model, best=not all_runs)
     if json_output:
         _print_json(scores)
+        return
+    if plot:
+        from rebase import problem_cli
+
+        references, lower_is_better, metric = problem_cli.problem_reference(client, name)
+        table = problem_cli.plot_table(name, scores, reference_scores=references, lower_is_better=lower_is_better,
+                                       metric=metric, table_factory=_problem_table)  # fmt: skip
+        if table is None:
+            console.print(f"No scores recorded on {name}.")
+        else:
+            console.print(table)
         return
     if not scores:
         console.print(f"No scores recorded on {name}. Record one with `rb.Problem.from_name({name!r}).record(result)`.")
@@ -4991,6 +5006,22 @@ app.add_typer(secret_app, name="secret")
 app.add_typer(volume_app, name="volume")
 app.add_typer(bucket_app, name="bucket")
 app.add_typer(dataset_app, name="dataset")
+
+
+def _install_problem_commands() -> None:
+    """`rebase problem check|plot|submit` live in rebase.problem_cli; attach them here."""
+    from rebase import problem_cli
+
+    problem_cli.register(
+        problem_app,
+        client_factory=lambda: Client(),
+        console=console,
+        print_json=_print_json,
+        table_factory=_problem_table,
+    )
+
+
+_install_problem_commands()
 app.add_typer(problem_app, name="problem")
 
 
