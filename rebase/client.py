@@ -1355,6 +1355,25 @@ def bucket_env_var(name: str) -> str:
     return "REBASE_BUCKET_" + re.sub(r"[^A-Z0-9]+", "_", name.upper()).strip("_")
 
 
+#: The S3 endpoint and key pair a run gets beside an attached s3:// bucket.
+_S3_RUN_ENV = {
+    "endpoint": "REBASE_S3_ENDPOINT",
+    "region": "REBASE_S3_REGION",
+    "access_key_id": "REBASE_S3_ACCESS_KEY_ID",
+    "secret_access_key": "REBASE_S3_SECRET_ACCESS_KEY",
+}
+
+
+def _s3_run_credentials() -> dict[str, str]:
+    values = {field: os.environ.get(env, "") for field, env in _S3_RUN_ENV.items()}
+    if missing := [_S3_RUN_ENV[field] for field, value in values.items() if not value]:
+        raise RebaseWorkflowError(
+            f"no S3 credentials in this environment ({', '.join(missing)} unset): they are given only to "
+            "deployed runs with the bucket attached, in workspaces allowed them; use Bucket.get/put elsewhere"
+        )
+    return values
+
+
 @dataclass(frozen=True)
 class BucketObject:
     """One object in a bucket."""
@@ -1391,8 +1410,11 @@ class Bucket:
     object.
 
     The backing provider is deliberately not part of this API: reads and writes
-    use short-lived capability URLs issued by Rebase, so hosted code never
-    receives cloud credentials and callers need no provider SDKs.
+    use short-lived capability URLs issued by Rebase, so callers need no provider
+    SDKs. Full-speed access from a deployed run goes through :attr:`uri`: a
+    ``gs://`` bucket with the run's ambient credentials, an ``s3://`` bucket with
+    the key pair in :attr:`storage_options` / :meth:`obstore`, given only to runs of
+    workspaces allowed it.
     """
 
     def __init__(
@@ -1451,7 +1473,7 @@ class Bucket:
 
     @property
     def uri(self) -> str:
-        """The ``gs://`` URI, for handing to pandas, polars, duckdb or fsspec.
+        """The ``gs://`` or ``s3://`` URI, for handing to pandas, polars, duckdb or fsspec.
 
         Inside a deployed run this comes from the injected environment, so it
         costs nothing; elsewhere it is fetched once and cached.
@@ -1460,6 +1482,50 @@ class Bucket:
             injected = os.environ.get(bucket_env_var(self.name))
             self._uri = injected if injected else str(self.ensure().get("uri") or "")
         return self._uri
+
+    @property
+    def storage_options(self) -> dict[str, Any]:
+        """What fsspec-based readers need besides :attr:`uri` (``storage_options=``).
+
+        Empty for a ``gs://`` bucket, which a deployed run reaches with its ambient
+        credentials. For an ``s3://`` bucket, the endpoint and key pair the run was
+        given (``REBASE_S3_*``)::
+
+            pd.read_parquet(b.uri + "/x.parquet", storage_options=b.storage_options)
+
+        Raises when an ``s3://`` bucket is used without them: outside a run, or in a
+        workspace whose runs are not given S3 credentials (use :meth:`get` and
+        :meth:`put` there).
+        """
+        if not self.uri.startswith("s3://"):
+            return {}
+        s3 = _s3_run_credentials()
+        return {
+            "key": s3["access_key_id"],
+            "secret": s3["secret_access_key"],
+            "client_kwargs": {"endpoint_url": s3["endpoint"], "region_name": s3["region"]},
+        }
+
+    def obstore(self, prefix: str = "") -> Any:
+        """An ``obstore`` store on this bucket (``s3://`` only), e.g. for zarr's ``ObjectStore``.
+
+        Needs the ``obstore`` package. Same credentials and limits as
+        :attr:`storage_options`.
+        """
+        if not self.uri.startswith("s3://"):
+            raise RebaseWorkflowError(f"bucket {self.name!r} is not an s3:// bucket: {self.uri}")
+        from obstore.store import S3Store
+
+        s3 = _s3_run_credentials()
+        return S3Store(
+            self.uri.removeprefix("s3://").split("/", 1)[0],
+            prefix=prefix.strip("/") or None,
+            endpoint=s3["endpoint"],
+            region=s3["region"],
+            access_key_id=s3["access_key_id"],
+            secret_access_key=s3["secret_access_key"],
+            virtual_hosted_style_request=False,
+        )
 
     def put(self, key: str, data: bytes | str | Path, *, content_type: str | None = None) -> str:
         """Write one object. Accepts bytes, text, or a path to upload."""
