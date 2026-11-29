@@ -3805,6 +3805,135 @@ def connect_huggingface_command(
 app.add_typer(connect_app, name="connect")
 
 
+link_app = typer.Typer(
+    add_completion=False,
+    cls=AlphabeticalTyperGroup,
+    help="Open a workspace's folder from the Rebase Platform with rebase:// links.",
+    no_args_is_help=True,
+    rich_markup_mode="rich",
+)
+
+
+def _link_folder_and_workspace() -> tuple[Path, str]:
+    """The folder a `rebase link` command run here is about, and its workspace."""
+    from rebase.init import target_directory
+
+    folder = target_directory()
+    return folder, local_workspace_id(folder) or _active_workspace_key()
+
+
+@link_app.command("install")
+def link_install_command(
+    terminal: Annotated[
+        str | None,
+        typer.Option(
+            "--terminal",
+            "-t",
+            help="Terminal that 'Open in Terminal' opens: an app name on macOS, a command on Linux. "
+            "Defaults to the one this command is run in.",
+        ),
+    ] = None,
+) -> None:
+    """Let this computer follow rebase:// links.
+
+    The Rebase Platform's "Open in Terminal", "Show in Finder" and editor entries are
+    rebase:// links: the browser hands them to the operating system, which hands them
+    to the Rebase Toolkit. This registers that hand-over (a small app in
+    ~/Applications on macOS, a desktop entry on Linux). If run inside a workspace's
+    folder, the folder is also recorded, as `rebase link here` does.
+    """
+    from rebase import links
+
+    try:
+        installed = links.install()
+        chosen = terminal or links.terminal_setting() or links.detect_terminal()
+        if chosen:
+            links.set_terminal(chosen)
+        console.print(f"[rebase.success]rebase:// links are handled by {installed}[/rebase.success]")
+        if sys.platform == "darwin":
+            console.print(f"Open in Terminal uses {chosen or links.DEFAULT_MACOS_TERMINAL}.")
+        folder, workspace = _link_folder_and_workspace()
+        if links.marker_workspace(folder) == workspace:
+            links.set_workspace_folder(workspace, folder)
+            console.print(f"Workspace {workspace} is the folder {folder}")
+    except links.LinkError as error:
+        raise RebaseWorkflowError(str(error)) from error
+
+
+@link_app.command("uninstall")
+def link_uninstall_command() -> None:
+    """Stop this computer following rebase:// links."""
+    from rebase import links
+
+    removed = links.uninstall()
+    if removed is None:
+        console.print("rebase:// links were not set up on this computer.")
+    else:
+        console.print(f"[rebase.success]Removed {removed}[/rebase.success]")
+
+
+@link_app.command("here")
+def link_here_command(
+    workspace: Annotated[
+        str | None,
+        typer.Argument(help="Workspace this folder is. Defaults to the folder's marker, else the active workspace."),
+    ] = None,
+) -> None:
+    """Record that this folder is the workspace's folder on this computer."""
+    from rebase import links
+
+    folder, found = _link_folder_and_workspace()
+    try:
+        links.set_workspace_folder(workspace or found, folder)
+    except links.LinkError as error:
+        raise RebaseWorkflowError(str(error)) from error
+    console.print(f"[rebase.success]Workspace {workspace or found} is the folder {folder}[/rebase.success]")
+
+
+@link_app.command("status")
+def link_status_command(
+    json_output: Annotated[bool, typer.Option("--json", "-j", help="Print machine-readable JSON output.")] = False,
+) -> None:
+    """Show whether rebase:// links work here and which workspace folders are known."""
+    from rebase import links
+
+    installed = links.installed_path()
+    folders = links.known_folders()
+    if json_output:
+        _print_json(
+            {
+                "handler": str(installed) if installed else None,
+                "terminal": links.terminal_setting(),
+                "folders": {workspace: str(folder) for workspace, folder in folders.items()},
+            }
+        )
+        return
+    if installed:
+        console.print(f"rebase:// links are handled by {installed}")
+    else:
+        console.print("rebase:// links are not set up. Run `rebase link install`.")
+    if not folders:
+        console.print("No workspace folder is known. Run `rebase link here` inside one.")
+    for name, folder in sorted(folders.items()):
+        console.print(f"  {name}  {folder}")
+
+
+@link_app.command("open")
+def link_open_command(
+    url: Annotated[str, typer.Argument(help="A rebase://open?workspace=<id>&in=<target> link.")],
+) -> None:
+    """Follow a rebase:// link, as a click on one does."""
+    from rebase import links
+
+    try:
+        console.print(links.follow(links.parse_link(url)))
+    except links.LinkError as error:
+        raise RebaseWorkflowError(str(error)) from error
+
+
+app.add_typer(link_app, name="link")
+
+
 def _parse_secret_keyvalues(entries: list[str]) -> dict[str, str]:
     values: dict[str, str] = {}
     for entry in entries:
