@@ -33,6 +33,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 import requests
 
 from rebase._framework import framework_models, framework_module, installs_framework
+from rebase._transfers import transfer
 from rebase.auth import AuthError, load_access_token
 from rebase.client_identity import identity_headers
 from rebase.config import DEFAULT_SERVER_URL, active_environment, load_profile, local_workspace_id
@@ -1295,7 +1296,7 @@ class Volume:
         if self.create_if_missing and not self._ensured:
             self.ensure(client)
         signed = client.create_volume_upload_url(self.name, remote)
-        with local.open("rb") as handle:
+        with local.open("rb") as handle, transfer():
             response = requests.put(signed["url"], data=handle, timeout=600)
         if response.status_code >= 400:
             raise RebaseWorkflowError(f"volume upload failed: {response.status_code} {response.text[:200]}")
@@ -1320,7 +1321,8 @@ class Volume:
         """Download one file from the volume into memory."""
         client = self._resolved_client()
         signed = client.create_volume_download_url(self.name, remote_path.lstrip("/"))
-        response = requests.get(signed["url"], timeout=600)
+        with transfer():
+            response = requests.get(signed["url"], timeout=600)
         if response.status_code >= 400:
             raise RebaseWorkflowError(f"volume download failed: {response.status_code} {response.text[:200]}")
         return response.content
@@ -1554,7 +1556,8 @@ class Bucket:
         payload = data.encode("utf-8") if isinstance(data, str) else data
         signed = self._signed_url(key, method="PUT", content_type=content_type)
         headers = {"Content-Type": content_type} if content_type else None
-        response = requests.put(signed, data=payload, headers=headers, timeout=600)
+        with transfer():
+            response = requests.put(signed, data=payload, headers=headers, timeout=600)
         if response.status_code >= 400:
             raise RebaseWorkflowError(f"bucket upload failed: {response.status_code} {response.text[:200]}")
         return key.lstrip("/")
@@ -1572,7 +1575,7 @@ class Bucket:
         self._ensure_once()
         signed = self._signed_url(target, method="PUT", content_type=content_type)
         headers = {"Content-Type": content_type} if content_type else None
-        with local.open("rb") as handle:
+        with local.open("rb") as handle, transfer():
             response = requests.put(signed, data=handle, headers=headers, timeout=600)
         if response.status_code >= 400:
             raise RebaseWorkflowError(f"bucket upload failed: {response.status_code} {response.text[:200]}")
@@ -1593,7 +1596,7 @@ class Bucket:
         # One signing round trip for the whole tree rather than one per file.
         signed = self._signed_urls(keys, method="PUT")
         for path, key in zip(files, keys, strict=True):
-            with path.open("rb") as handle:
+            with path.open("rb") as handle, transfer():
                 response = requests.put(signed[key], data=handle, timeout=600)
             if response.status_code >= 400:
                 raise RebaseWorkflowError(f"bucket upload failed for {key}: {response.status_code}")
@@ -1602,7 +1605,8 @@ class Bucket:
     def get(self, key: str) -> bytes:
         """Read one object into memory."""
         signed = self._signed_url(key, method="GET")
-        response = requests.get(signed, timeout=600)
+        with transfer():
+            response = requests.get(signed, timeout=600)
         if response.status_code >= 400:
             raise RebaseWorkflowError(f"bucket download failed: {response.status_code} {response.text[:200]}")
         return response.content
@@ -1612,7 +1616,7 @@ class Bucket:
         local = Path(local_path)
         local.parent.mkdir(parents=True, exist_ok=True)
         signed = self._signed_url(key, method="GET")
-        with requests.get(signed, timeout=600, stream=True) as response:
+        with transfer(), requests.get(signed, timeout=600, stream=True) as response:
             if response.status_code >= 400:
                 raise RebaseWorkflowError(f"bucket download failed: {response.status_code} {response.text[:200]}")
             with local.open("wb") as handle:
