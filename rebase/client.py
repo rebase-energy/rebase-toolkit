@@ -844,6 +844,25 @@ def _validate_priority(priority: Priority | None) -> Priority | None:
     return priority
 
 
+# Protecting long steps (``resume_from_snapshot=``): the shortest interval between two
+# snapshots of a step's sandbox a step may ask for. Each snapshot pauses the whole sandbox.
+SNAPSHOT_MIN_EVERY_MIN = 5
+
+
+def _validate_snapshot_options(resume_from_snapshot: bool, snapshot_every_min: int | None) -> int | None:
+    if not isinstance(resume_from_snapshot, bool):
+        raise ValueError(f"resume_from_snapshot must be True or False; got {type(resume_from_snapshot).__name__}")
+    if snapshot_every_min is None:
+        return None
+    if isinstance(snapshot_every_min, bool) or not isinstance(snapshot_every_min, int):
+        raise ValueError(f"snapshot_every_min must be a whole number of minutes; got {snapshot_every_min!r}")
+    if snapshot_every_min < SNAPSHOT_MIN_EVERY_MIN:
+        raise ValueError(f"snapshot_every_min must be at least {SNAPSHOT_MIN_EVERY_MIN} (minutes)")
+    if not resume_from_snapshot:
+        raise ValueError("snapshot_every_min is only meaningful with resume_from_snapshot=True")
+    return snapshot_every_min
+
+
 def _validate_reuse(reuse: bool | None) -> bool | None:
     if reuse is not None and not isinstance(reuse, bool):
         raise RebaseWorkflowError(f"reuse must be True, False or None; got {type(reuse).__name__}")
@@ -2901,6 +2920,11 @@ class _WorkflowTrace:
             node["setup"] = dict(step.setup_spec)
         if step.priority is not None:
             node["priority"] = step.priority
+        # Protecting long steps: only when declared (a step that does not opt in has the node it had before).
+        if getattr(step, "resume_from_snapshot", False):
+            node["resume_from_snapshot"] = True
+            if step.snapshot_every_min is not None:
+                node["snapshot_every_min"] = int(step.snapshot_every_min)
         if condition is not None:
             node["condition"] = condition
         if self.ephemeral:
@@ -2967,6 +2991,9 @@ class _WorkflowTrace:
         input_bindings = {name: _binding_for(value) for name, value in bound.arguments.items()}
         node = self._node_for(step, input_bindings, function_version_id=function_version_id)
         node["kind"] = "map"
+        # Protecting long steps covers a step's single call only, never the items of its map.
+        node.pop("resume_from_snapshot", None)
+        node.pop("snapshot_every_min", None)
         node["items_binding"] = _binding_for(items)
         node["upstream_node_keys"] = sorted(set(node["upstream_node_keys"]) | _binding_node_keys(node["items_binding"]))
         if max_concurrency is not None:
@@ -6732,7 +6759,28 @@ class Project:
         deploy_source: str | None = None,
         setup: Callable[[], Any] | None = None,
         priority: Priority | None = None,
+        resume_from_snapshot: bool = False,
+        snapshot_every_min: int | None = None,
     ) -> Callable[[Callable[..., Any]], Step]:
+        """Declare a workflow step.
+
+        ``resume_from_snapshot`` (default False) protects a long step against the
+        loss of the machine it runs on: its sandbox is snapshotted while it runs,
+        every ``snapshot_every_min`` minutes (at least 5; default: the platform's
+        interval, 15), the first snapshot one interval after it started. Each
+        snapshot pauses the step for a few seconds (about 1 s plus 1.4 s per GiB
+        it holds at 2 CPUs), and is deferred while the sandbox moves data.
+        What it promises: "This step may be resumed from a snapshot up to N minutes
+        old after its sandbox is lost. Everything it did since then runs again:
+        writes, external calls, log lines. Connections and transfers open at that
+        moment fail, and the step must retry them." N is at most twice
+        ``snapshot_every_min``: an older snapshot is never resumed (the step's loss
+        is then handled as without the option). Without it (the default) a step is
+        never snapshotted or resumed. Steps only: the items of ``step.map`` are not
+        protected.
+        """
+        _validate_snapshot_options(resume_from_snapshot, snapshot_every_min)
+
         def decorator(fn: Callable[..., Any]) -> Step:
             step = Step(
                 fn,
@@ -6753,6 +6801,8 @@ class Project:
                 runtime=runtime,
                 setup=setup,
                 priority=priority,
+                resume_from_snapshot=resume_from_snapshot,
+                snapshot_every_min=snapshot_every_min,
             )
             self._steps.append(step)
             self._functions.append(step)
@@ -8047,7 +8097,12 @@ class Step(Function):
         runtime: str = "job",
         setup: Callable[[], Any] | None = None,
         priority: Priority | None = None,
+        resume_from_snapshot: bool = False,
+        snapshot_every_min: int | None = None,
     ) -> None:
+        # (Checked first: a bad value fails at the decorator, before anything is registered.)
+        self.snapshot_every_min: int | None = _validate_snapshot_options(resume_from_snapshot, snapshot_every_min)
+        self.resume_from_snapshot: bool = resume_from_snapshot
         super().__init__(
             fn,
             name=name,

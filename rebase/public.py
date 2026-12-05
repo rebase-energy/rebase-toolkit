@@ -32,6 +32,7 @@ from rebase.client import (
     Workflow,
     _plan_deployment,
     _resolve_environment,
+    _validate_snapshot_options,
 )
 from rebase.deployment import _deployment_scope
 
@@ -323,6 +324,8 @@ def step(
     deploy_source: str | None = None,
     setup: Callable[[], Any] | None = None,
     priority: Priority | None = None,
+    resume_from_snapshot: bool = False,
+    snapshot_every_min: int | None = None,
 ) -> Callable[[Callable[..., Any]], Step]: ...
 
 
@@ -341,6 +344,8 @@ def step(
     deploy_source: str | None = None,
     setup: Callable[[], Any] | None = None,
     priority: Priority | None = None,
+    resume_from_snapshot: bool = False,
+    snapshot_every_min: int | None = None,
 ) -> Step: ...
 
 
@@ -358,7 +363,20 @@ def step(
     deploy_source: str | None = None,
     setup: Callable[[], Any] | None = None,
     priority: Priority | None = None,
+    resume_from_snapshot: bool = False,
+    snapshot_every_min: int | None = None,
 ) -> Callable[[Callable[..., Any]], Step] | Step:
+    """Declare a workflow step (see ``Project.step``, whose options these are).
+
+    ``resume_from_snapshot`` (default False) and ``snapshot_every_min`` (at least 5;
+    default: the platform's interval) protect a long step against the loss of its
+    machine. What it promises: "This step may be resumed from a snapshot up to N
+    minutes old after its sandbox is lost. Everything it did since then runs again:
+    writes, external calls, log lines. Connections and transfers open at that moment
+    fail, and the step must retry them." N is at most twice ``snapshot_every_min``.
+    """
+    _validate_snapshot_options(resume_from_snapshot, snapshot_every_min)
+
     def decorator(callable_: Callable[..., Any]) -> Step:
         return Step(
             callable_,
@@ -373,6 +391,8 @@ def step(
             deploy_source=deploy_source,
             setup=setup,
             priority=priority,
+            resume_from_snapshot=resume_from_snapshot,
+            snapshot_every_min=snapshot_every_min,
         )
 
     if fn is not None:
