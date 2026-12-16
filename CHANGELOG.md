@@ -27,6 +27,12 @@
 
 ### Added
 
+- **`rebase add`, `rebase status` and `rebase update`: models copied into your repository.**
+  `rebase add validate-values-between` copies a model's folder from
+  [rebase-models](https://github.com/rebase-energy/rebase-models) into `models/`, where the code
+  is yours to read and change. `rebase status` recognises each copy by its files: unchanged,
+  changed, or your own. `rebase update` merges a newer version with your changes and leaves
+  the result for you to review; lines changed on both sides get Git's conflict markers.
 - **`rb.Validator` and `rb.ModelChain`: check a time series value by value.** A validator
   declares its settings with `rb.setting(...)` and returns an `rb.CleaningResult`: the
   cleaned series, and a flag with a reason for every finding. A chain runs several in

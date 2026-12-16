@@ -23,6 +23,7 @@ import typer.rich_utils as typer_rich
 from rich import box
 from rich.console import Console, Group
 from rich.live import Live
+from rich.markup import escape
 from rich.spinner import Spinner
 from rich.table import Table
 from rich.text import Text
@@ -7188,6 +7189,157 @@ def model_events_command(
 
 
 app.add_typer(model_app, name="model")
+
+
+# --- Models copied into your own repository (rebase.copied)
+
+_MODELS_DIRECTORY_OPTION = typer.Option(
+    "--directory", "-d", help="The folder of your repository that holds copied models."
+)
+_STATUS_STYLE = {"supported": "green", "outdated": "yellow", "modified": "red", "custom": "dim"}
+
+
+def _copied_failed(exc: Exception) -> typer.Exit:
+    error_console.print(f"[red]Error:[/red] {escape(str(exc))}")
+    return typer.Exit(1)
+
+
+@app.command("add")
+def add_command(
+    models: Annotated[
+        list[str] | None,
+        typer.Argument(help="Models to copy, as `name` or `name@1.0.0`. Omit to list the ones there are."),
+    ] = None,
+    directory: Annotated[Path, _MODELS_DIRECTORY_OPTION] = Path("models"),
+) -> None:
+    """Copy a model's code into your repository.
+
+    Models are not installed as packages: the folder is yours to read and change.
+    `rebase status` shows which copies are unchanged, and `rebase update` gets newer versions.
+    """
+    from rebase import copied
+
+    try:
+        library = copied.Library()
+        if not models:
+            table = Table(box=box.SIMPLE)
+            for column in ("Model", "Latest", "Type"):
+                table.add_column(column)
+            for name in library.releases:
+                latest = library.latest(name)
+                table.add_row(name, latest.version, latest.path.split("/")[0])
+            console.print(table)
+            console.print("Copy one into your repository with: rebase add <model>")
+            return
+        needs: list[str] = []
+        for spec in models:
+            folder, release, packages = copied.add(spec, directory, library)
+            console.print(f"[green]Added[/green] {release.name} {release.version} to {escape(str(folder))}")
+            needs += [item for item in packages if item not in needs]
+    except copied.CopiedModelError as exc:
+        raise _copied_failed(exc) from exc
+    if needs:
+        console.print(f"Needs: {escape(', '.join(needs))}")
+
+
+@app.command("status")
+def status_command(
+    directory: Annotated[Path, _MODELS_DIRECTORY_OPTION] = Path("models"),
+    json_output: Annotated[bool, typer.Option("--json", "-j", help="Print as JSON.")] = False,
+) -> None:
+    """Show which copied models are unchanged, changed, or have an update.
+
+    supported: one of our releases, unchanged. outdated: unchanged, but too old to
+    support. modified: started as ours and was changed. custom: your own.
+    """
+    from rebase import copied
+
+    try:
+        copies = copied.find_copies(directory, copied.Library())
+    except copied.CopiedModelError as exc:
+        raise _copied_failed(exc) from exc
+    if json_output:
+        _print_json(
+            [
+                {
+                    "folder": str(copy.folder),
+                    "status": copy.status,
+                    "model": copy.release.name if copy.release else None,
+                    "version": copy.release.version if copy.release else None,
+                    "latest": copy.latest.version if copy.latest else None,
+                }
+                for copy in copies
+            ]
+        )
+        return
+    if not copies:
+        console.print(f"No models in {escape(str(directory))}. Add one with: rebase add <model>")
+        return
+    table = Table(box=box.SIMPLE)
+    for column in ("Model", "Version", "Status", "Update"):
+        table.add_column(column)
+    for copy in copies:
+        style = _STATUS_STYLE[copy.status]
+        table.add_row(
+            escape(copy.folder.name),
+            copy.release.version if copy.release else "-",
+            f"[{style}]{copy.status}[/{style}]",
+            copy.latest.version if copy.latest and copy.update_available else "-",
+        )
+    console.print(table)
+
+
+@app.command("update")
+def update_command(
+    models: Annotated[list[str] | None, typer.Argument(help="Models to update. Omit for all of them.")] = None,
+    directory: Annotated[Path, _MODELS_DIRECTORY_OPTION] = Path("models"),
+    force: Annotated[
+        bool, typer.Option("--force", "-f", help="Update even when the folder has changes that are not committed.")
+    ] = False,
+) -> None:
+    """Bring copied models to their latest version, keeping your own changes.
+
+    Our changes are merged with yours and left for you to review with `git diff` and to
+    commit. Where both changed the same lines, the file has Git's usual conflict markers.
+    """
+    from rebase import copied
+
+    conflicts = False
+    try:
+        library = copied.Library()
+        wanted = {name.replace("-", "_") for name in models or []}
+        copies = [copy for copy in copied.find_copies(directory, library) if not wanted or copy.folder.name in wanted]
+        missing = wanted - {copy.folder.name for copy in copies}
+        if missing:
+            raise copied.CopiedModelError(f"{directory} has no {', '.join(sorted(missing))}")
+        # All are checked before the first is changed.
+        due = [copy for copy in copies if wanted or (copy.status != "custom" and copy.release is not None)]
+        for copy in due:
+            if copy.update_available and not force and copied.uncommitted(copy.folder):
+                raise copied.CopiedModelError(
+                    f"{copy.folder} has changes that are not committed. Commit them first, so that you can go back, "
+                    "or pass --force"
+                )
+        for copy in due:
+            done = copied.update(copy, library)
+            if done is None:
+                console.print(f"{copy.folder.name} is already the latest version")
+                continue
+            kept = ", with your changes kept" if done.merged and not done.conflicts else ""
+            console.print(
+                f"[green]Updated[/green] {copy.folder.name} {done.before.version} → {done.after.version}{kept}"
+            )
+            for path in done.conflicts:
+                conflicts = True
+                console.print(f"  [red]Conflict[/red] in {escape(path)}: you and we changed the same lines")
+        if not due:
+            console.print("Nothing to update")
+        elif conflicts:
+            console.print("Choose between the marked lines, then commit.")
+    except copied.CopiedModelError as exc:
+        raise _copied_failed(exc) from exc
+    if conflicts:
+        raise typer.Exit(1)
 
 
 @app.command("deploy")
