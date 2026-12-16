@@ -250,3 +250,31 @@ def test_without_the_network_it_says_so(monkeypatch: pytest.MonkeyPatch, tmp_pat
     result = runner.invoke(app, ["add", "a-check"])
     assert result.exit_code == 1
     assert "could not reach rebase-energy/rebase-models on GitHub" in result.output
+
+
+def test_add_copies_all_or_nothing(theirs: Path) -> None:
+    result = runner.invoke(app, ["add", "a-check", "b-check", "-d", "other"])
+    assert result.exit_code == 1
+    assert not (theirs / "other").exists()
+
+
+@pytest.mark.parametrize(("answer", "read_at"), [("c" * 40 + "\trefs/heads/main\n", "c" * 40), ("", "main")])
+def test_the_list_is_read_at_the_newest_commit(monkeypatch: pytest.MonkeyPatch, answer: str, read_at: str) -> None:
+    import requests
+
+    seen: list[str] = []
+
+    class Response:
+        content = b"{}"
+
+        def raise_for_status(self) -> None: ...
+
+    def get(url: str, **kwargs: object) -> Response:
+        seen.append(url)
+        return Response()
+
+    monkeypatch.delenv(copied.SOURCE_ENV, raising=False)
+    monkeypatch.setattr(requests, "get", get)
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, stdout=answer))
+    copied.Library()
+    assert seen == [f"https://raw.githubusercontent.com/rebase-energy/rebase-models/{read_at}/releases.json"]

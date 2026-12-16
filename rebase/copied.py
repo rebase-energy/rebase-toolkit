@@ -146,7 +146,20 @@ class Library:
     def _index(self) -> bytes:
         if self._local is not None:
             return (self._local / "releases.json").read_bytes()
-        return self._get(f"https://raw.githubusercontent.com/{self.source}/main/releases.json")
+        return self._get(f"https://raw.githubusercontent.com/{self.source}/{self._newest()}/releases.json")
+
+    def _newest(self) -> str:
+        """The newest commit. GitHub serves a file on a branch from a cache for some minutes, so
+        a model just released would be missing; a file at a commit is never out of date. Without
+        Git, or when it gets no answer, the branch will do."""
+        command = ["git", "ls-remote", f"https://github.com/{self.source}.git", "refs/heads/main"]
+        quiet = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+        try:
+            done = subprocess.run(command, capture_output=True, text=True, timeout=TIMEOUT_SECONDS, env=quiet)
+        except (FileNotFoundError, subprocess.TimeoutExpired):
+            return "main"
+        commit = done.stdout.partition("\t")[0]
+        return commit if _COMMIT.fullmatch(commit) else "main"
 
     def latest(self, name: str) -> Release:
         if name not in self.releases:
@@ -249,22 +262,28 @@ def find_copies(directory: Path, library: Library) -> list[Copy]:
     return [recognise(path, library) for path in folders if any(path.glob("*.py"))]
 
 
-def add(spec: str, directory: Path, library: Library) -> tuple[Path, Release, list[str]]:
-    """Copy a release (``name`` or ``name@1.0.0``) into ``directory``. Returns its folder, the
-    release, and the packages it needs."""
-    name, _, version = spec.partition("@")
-    if not _NAME.fullmatch(name):
-        raise CopiedModelError(f'"{name}" is not a model\'s name; they look like validate-values-between')
-    release = library.release(name, version or None)
-    folder = directory / name.replace("-", "_")
-    if folder.exists():
-        raise CopiedModelError(f"{folder} already exists. Use `rebase update {name}` to get a newer version")
-    files = library.files(release)
-    _write_files(folder, files, before={})
+def add(specs: list[str], directory: Path, library: Library) -> list[tuple[Path, Release, list[str]]]:
+    """Copy releases (``name`` or ``name@1.0.0``) into ``directory``: all of them, or none when
+    one cannot be. Returns each one's folder, release, and the packages it needs."""
+    chosen: dict[Path, tuple[Release, Files]] = {}
+    for spec in specs:
+        name, _, version = spec.partition("@")
+        if not _NAME.fullmatch(name):
+            raise CopiedModelError(f'"{name}" is not a model\'s name; they look like validate-values-between')
+        release = library.release(name, version or None)
+        folder = directory / name.replace("-", "_")
+        if folder.exists():
+            raise CopiedModelError(f"{folder} already exists. Use `rebase update {name}` to get a newer version")
+        chosen[folder] = release, library.files(release)
+    for folder, (_, files) in chosen.items():
+        _write_files(folder, files, before={})
     package = directory / "__init__.py"
     if not package.exists():  # so that the folder is found when it is deployed
         package.touch()
-    return folder, release, [str(item) for item in _manifest(files).get("dependencies", [])]
+    return [
+        (folder, release, [str(item) for item in _manifest(files).get("dependencies", [])])
+        for folder, (release, files) in chosen.items()
+    ]
 
 
 @dataclass

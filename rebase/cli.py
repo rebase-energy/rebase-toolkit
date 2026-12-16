@@ -7232,8 +7232,7 @@ def add_command(
             console.print("Copy one into your repository with: rebase add <model>")
             return
         needs: list[str] = []
-        for spec in models:
-            folder, release, packages = copied.add(spec, directory, library)
+        for folder, release, packages in copied.add(models, directory, library):
             console.print(f"[green]Added[/green] {release.name} {release.version} to {escape(str(folder))}")
             needs += [item for item in packages if item not in needs]
     except copied.CopiedModelError as exc:
@@ -7273,7 +7272,7 @@ def status_command(
         )
         return
     if not copies:
-        console.print(f"No models in {escape(str(directory))}. Add one with: rebase add <model>")
+        console.print(f"No models in {escape(str(directory))}/. Add one with: rebase add <model>")
         return
     table = Table(box=box.SIMPLE)
     for column in ("Model", "Version", "Status", "Update"):
