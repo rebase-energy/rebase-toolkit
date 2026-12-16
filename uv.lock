@@ -1,34 +1,34 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
+    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra == 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra == 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
-    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra == 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra == 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
     "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'extra-14-rebase-toolkit-all' and extra != 'extra-14-rebase-toolkit-hillclimb' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources'",
@@ -113,48 +113,11 @@ version = "4.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "idna" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/19/14/2c5dd9f512b66549ae92767a9c7b330ae88e1932ca57876909410251fe13/anyio-4.13.0.tar.gz", hash = "sha256:334b70e641fd2221c1505b3890c69882fe4a2df910cba14d97019b90b24439dc", size = 231622, upload-time = "2026-03-24T12:59:09.671Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/da/42/e921fccf5015463e32a3cf6ee7f980a6ed0f395ceeaa45060b61d86486c2/anyio-4.13.0-py3-none-any.whl", hash = "sha256:08b310f9e24a9594186fd75b4f73f4a4152069e3853f1ed8bfbf58369f4ad708", size = 114353, upload-time = "2026-03-24T12:59:08.246Z" },
-]
-
-[[package]]
-name = "asn1crypto"
-version = "1.5.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/de/cf/d547feed25b5244fcb9392e288ff9fdc3280b10260362fc45d37a798a6ee/asn1crypto-1.5.1.tar.gz", hash = "sha256:13ae38502be632115abf8a24cbe5f4da52e3b5231990aff31123c805306ccb9c", size = 121080, upload-time = "2022-03-15T14:46:52.889Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/c9/7f/09065fd9e27da0eda08b4d6897f1c13535066174cc023af248fc2a8d5e5a/asn1crypto-1.5.1-py2.py3-none-any.whl", hash = "sha256:db4e40728b728508912cbb3d44f19ce188f218e9eba635821bb4b68564f8fd67", size = 105045, upload-time = "2022-03-15T14:46:51.055Z" },
-]
-
-[[package]]
-name = "boto3"
-version = "1.43.126"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "botocore" },
-    { name = "jmespath" },
-    { name = "s3transfer" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c8/0a/e4f8bc0cfa5822cacfd01d7be0e991faa3405440248d7db338efe11b6daa/boto3-1.43.126.tar.gz", hash = "sha256:5fda4a3dd2782c134a01d1678911962c2860dd8de8cd10bef168ba1507b371a9", size = 112664, upload-time = "2026-11-06T20:48:14.366Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1d/e8/52f797a9cb81773c828de5508353a16405666d18f522db08291ca92ecc37/boto3-1.43.126-py3-none-any.whl", hash = "sha256:dd701a973b02a73930e546a6a15d13edbfbedc3180bb3d55b0a88678c284ccd6", size = 140043, upload-time = "2026-11-06T20:48:11.846Z" },
-]
-
-[[package]]
-name = "botocore"
-version = "1.43.126"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "jmespath" },
-    { name = "python-dateutil" },
-    { name = "urllib3" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/69/3d/c76e2be7d71ed9e47d5b27f735443fca7bdbb330bae3c8da88fd19846495/botocore-1.43.126.tar.gz", hash = "sha256:96996af07d8b703c3cdf44863f69c0b4b8b2d1cb6976c641986ced3e38c072f3", size = 16533421, upload-time = "2026-11-06T20:48:08.5Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ad/e2/c51360cea33895b187f50603f1abcababe76a68f05de273d47f0293c6f42/botocore-1.43.126-py3-none-any.whl", hash = "sha256:2f2239a47025a2fa173cd145ab8803ac02b76114864bf5b66475ff1cb88e6b0a", size = 16235818, upload-time = "2026-11-06T20:48:04.454Z" },
 ]
 
 [[package]]
@@ -171,7 +134,7 @@ name = "cffi"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/56/b1ba7935a17738ae8453301356628e8147c79dbb825bcbc73dc7401f9846/cffi-2.0.0.tar.gz", hash = "sha256:44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529", size = 523588, upload-time = "2025-09-08T23:24:04.541Z" }
 wheels = [
@@ -301,7 +264,7 @@ name = "click"
 version = "8.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9b/98/518d8e5081007684232226f475082b30087d0f585e8457db087298259f49/click-8.4.1.tar.gz", hash = "sha256:918b5633eddf6b41c32d4f454bf0de810065c74e3f7dbf8ee5452f8be88d3e96", size = 353007, upload-time = "2026-05-22T04:08:37.769Z" }
 wheels = [
@@ -331,7 +294,7 @@ name = "cryptography"
 version = "49.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "platform_python_implementation != 'PyPy' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1f/99/d1c90d6041656cc6ee229dc99cd67fd0cd5aec3c5f7d72fffc27cc750054/cryptography-49.0.0.tar.gz", hash = "sha256:f89660a348f4f78a92366240a61404e337586ef7f5909a2fef59ca88ef505493", size = 854345, upload-time = "2026-06-12T20:02:30.512Z" }
 wheels = [
@@ -384,8 +347,7 @@ dependencies = [
     { name = "lz4" },
     { name = "oauthlib" },
     { name = "openpyxl" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pybreaker" },
     { name = "pyjwt" },
     { name = "python-dateutil" },
@@ -405,8 +367,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "packaging" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pyarrow" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7d/bc/b348b35245452af9a6c8a360ae3434f027b919349a786d1cb73ded0c234e/db_dtypes-1.7.1.tar.gz", hash = "sha256:75adf3bdf3174a6474ea4162d9a345ea0b3102ec4fd603e69ec26b6e8a99145a", size = 36036, upload-time = "2026-07-08T17:03:35.671Z" }
@@ -437,12 +398,11 @@ version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "geopandas" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pvlib" },
     { name = "shapely" },
     { name = "timedatamodel" },
-    { name = "tzdata", marker = "sys_platform == 'win32' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
     { name = "uuid6" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1e/d4/e7afd1cc18b1a14fdc3b64d158c51a2b54827f8525838b3deeca9ef9f5cb/energydatamodel-0.7.0.tar.gz", hash = "sha256:e4e1dc7910285b0f150e0855778ef6bf94f1c5deaeecbea59594d84de3001227", size = 43453, upload-time = "2026-05-27T08:53:51.87Z" }
@@ -493,8 +453,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
     { name = "packaging" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pyogrio" },
     { name = "pyproj" },
     { name = "shapely" },
@@ -512,7 +471,8 @@ dependencies = [
     { name = "google-auth" },
     { name = "googleapis-common-protos" },
     { name = "proto-plus" },
-    { name = "protobuf" },
+    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
+    { name = "protobuf", version = "7.35.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
     { name = "requests" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7b/7c/9be3903e3d45415e8ca493c75f8990a0f6f579d168015d44c379350d0ab0/google_api_core-2.34.0.tar.gz", hash = "sha256:98a779fe72de956eb1c9c2f47ff4c4432a668ece1a002ec38bed07ec2698ae59", size = 187953, upload-time = "2026-08-06T06:23:58.128Z" }
@@ -579,8 +539,7 @@ wheels = [
 pandas = [
     { name = "db-dtypes" },
     { name = "grpcio" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pandas-gbq" },
     { name = "pyarrow" },
 ]
@@ -638,7 +597,8 @@ name = "googleapis-common-protos"
 version = "1.75.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "protobuf" },
+    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
+    { name = "protobuf", version = "7.35.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/72/73/74bcab964c9a7a61f2bb71e8179b0f13e6fa98f7ce00fd168aab291e4a2e/googleapis_common_protos-1.75.1.tar.gz", hash = "sha256:d3042c6c5a2d4e67113104d6b6818b59b6bd92a197f2a91508e801fe815cf071", size = 150967, upload-time = "2026-08-06T06:24:51.972Z" }
 wheels = [
@@ -693,7 +653,8 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "googleapis-common-protos" },
     { name = "grpcio" },
-    { name = "protobuf" },
+    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
+    { name = "protobuf", version = "7.35.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/52/fd/848dd7e009de85f8ca59999d1cc618ff8ebf7ea5636d083a47455d212d24/grpcio_status-1.83.0.tar.gz", hash = "sha256:837219c6de9afdccb6f6f72b34bc71e151a2011ef04040e3faaca746a57e54ae", size = 13965, upload-time = "2026-07-23T15:24:26.98Z" }
 wheels = [
@@ -805,7 +766,7 @@ version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "networkx" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
     { name = "plotui" },
     { name = "pydantic" },
     { name = "pydot" },
@@ -861,7 +822,7 @@ dependencies = [
     { name = "click" },
     { name = "filelock" },
     { name = "fsspec" },
-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
     { name = "httpx" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -890,15 +851,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/72/34/14ca021ce8e5dfedc35312d08ba8bf51fdd999c576889fc2c24cb97f4f10/iniconfig-2.3.0.tar.gz", hash = "sha256:c76315c77db068650d49c5b56314774a7804df16fee4402c1f19d6d15d8c4730", size = 20503, upload-time = "2025-10-18T21:55:43.219Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/cb/b1/3846dd7f199d53cb17f49cba7e651e9ce294d8497c8c150530ed11865bb8/iniconfig-2.3.0-py3-none-any.whl", hash = "sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12", size = 7484, upload-time = "2025-10-18T21:55:41.639Z" },
-]
-
-[[package]]
-name = "jmespath"
-version = "1.1.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/d3/59/322338183ecda247fb5d1763a6cbe46eff7222eaeebafd9fa65d4bf5cb11/jmespath-1.1.0.tar.gz", hash = "sha256:472c87d80f36026ae83c6ddd0f1d05d4e510134ed462851fd5f754c8c3cbb88d", size = 27377, upload-time = "2026-01-22T16:35:26.279Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/14/2f/967ba146e6d58cf6a652da73885f52fc68001525b4197effc174321d70b4/jmespath-1.1.0-py3-none-any.whl", hash = "sha256:a5663118de4908c91729bea0acadca56526eb2698e83de10cd116ae0f4e97c64", size = 20419, upload-time = "2026-01-22T16:35:24.919Z" },
 ]
 
 [[package]]
@@ -1111,84 +1063,12 @@ wheels = [
 
 [[package]]
 name = "pandas"
-version = "2.3.3"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
-dependencies = [
-    { name = "numpy", marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "python-dateutil", marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pytz", marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "tzdata", marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/33/01/d40b85317f86cf08d853a4f495195c73815fdf205eef3993821720274518/pandas-2.3.3.tar.gz", hash = "sha256:e05e1af93b977f7eafa636d043f9f94c7ee3ac81af99c13508215942e64c993b", size = 4495223, upload-time = "2025-09-29T23:34:51.853Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/fb/231d89e8637c808b997d172b18e9d4a4bc7bf31296196c260526055d1ea0/pandas-2.3.3-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:6d21f6d74eb1725c2efaa71a2bfc661a0689579b58e9c0ca58a739ff0b002b53", size = 11597846, upload-time = "2025-09-29T23:19:48.856Z" },
-    { url = "https://files.pythonhosted.org/packages/5c/bd/bf8064d9cfa214294356c2d6702b716d3cf3bb24be59287a6a21e24cae6b/pandas-2.3.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3fd2f887589c7aa868e02632612ba39acb0b8948faf5cc58f0850e165bd46f35", size = 10729618, upload-time = "2025-09-29T23:39:08.659Z" },
-    { url = "https://files.pythonhosted.org/packages/57/56/cf2dbe1a3f5271370669475ead12ce77c61726ffd19a35546e31aa8edf4e/pandas-2.3.3-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ecaf1e12bdc03c86ad4a7ea848d66c685cb6851d807a26aa245ca3d2017a1908", size = 11737212, upload-time = "2025-09-29T23:19:59.765Z" },
-    { url = "https://files.pythonhosted.org/packages/e5/63/cd7d615331b328e287d8233ba9fdf191a9c2d11b6af0c7a59cfcec23de68/pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89", size = 12362693, upload-time = "2025-09-29T23:20:14.098Z" },
-    { url = "https://files.pythonhosted.org/packages/a6/de/8b1895b107277d52f2b42d3a6806e69cfef0d5cf1d0ba343470b9d8e0a04/pandas-2.3.3-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:a68e15f780eddf2b07d242e17a04aa187a7ee12b40b930bfdd78070556550e98", size = 12771002, upload-time = "2025-09-29T23:20:26.76Z" },
-    { url = "https://files.pythonhosted.org/packages/87/21/84072af3187a677c5893b170ba2c8fbe450a6ff911234916da889b698220/pandas-2.3.3-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:371a4ab48e950033bcf52b6527eccb564f52dc826c02afd9a1bc0ab731bba084", size = 13450971, upload-time = "2025-09-29T23:20:41.344Z" },
-    { url = "https://files.pythonhosted.org/packages/86/41/585a168330ff063014880a80d744219dbf1dd7a1c706e75ab3425a987384/pandas-2.3.3-cp312-cp312-win_amd64.whl", hash = "sha256:a16dcec078a01eeef8ee61bf64074b4e524a2a3f4b3be9326420cabe59c4778b", size = 10992722, upload-time = "2025-09-29T23:20:54.139Z" },
-    { url = "https://files.pythonhosted.org/packages/cd/4b/18b035ee18f97c1040d94debd8f2e737000ad70ccc8f5513f4eefad75f4b/pandas-2.3.3-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:56851a737e3470de7fa88e6131f41281ed440d29a9268dcbf0002da5ac366713", size = 11544671, upload-time = "2025-09-29T23:21:05.024Z" },
-    { url = "https://files.pythonhosted.org/packages/31/94/72fac03573102779920099bcac1c3b05975c2cb5f01eac609faf34bed1ca/pandas-2.3.3-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:bdcd9d1167f4885211e401b3036c0c8d9e274eee67ea8d0758a256d60704cfe8", size = 10680807, upload-time = "2025-09-29T23:21:15.979Z" },
-    { url = "https://files.pythonhosted.org/packages/16/87/9472cf4a487d848476865321de18cc8c920b8cab98453ab79dbbc98db63a/pandas-2.3.3-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:e32e7cc9af0f1cc15548288a51a3b681cc2a219faa838e995f7dc53dbab1062d", size = 11709872, upload-time = "2025-09-29T23:21:27.165Z" },
-    { url = "https://files.pythonhosted.org/packages/15/07/284f757f63f8a8d69ed4472bfd85122bd086e637bf4ed09de572d575a693/pandas-2.3.3-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:318d77e0e42a628c04dc56bcef4b40de67918f7041c2b061af1da41dcff670ac", size = 12306371, upload-time = "2025-09-29T23:21:40.532Z" },
-    { url = "https://files.pythonhosted.org/packages/33/81/a3afc88fca4aa925804a27d2676d22dcd2031c2ebe08aabd0ae55b9ff282/pandas-2.3.3-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:4e0a175408804d566144e170d0476b15d78458795bb18f1304fb94160cabf40c", size = 12765333, upload-time = "2025-09-29T23:21:55.77Z" },
-    { url = "https://files.pythonhosted.org/packages/8d/0f/b4d4ae743a83742f1153464cf1a8ecfafc3ac59722a0b5c8602310cb7158/pandas-2.3.3-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:93c2d9ab0fc11822b5eece72ec9587e172f63cff87c00b062f6e37448ced4493", size = 13418120, upload-time = "2025-09-29T23:22:10.109Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/c7/e54682c96a895d0c808453269e0b5928a07a127a15704fedb643e9b0a4c8/pandas-2.3.3-cp313-cp313-win_amd64.whl", hash = "sha256:f8bfc0e12dc78f777f323f55c58649591b2cd0c43534e8355c51d3fede5f4dee", size = 10993991, upload-time = "2025-09-29T23:25:04.889Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/ca/3f8d4f49740799189e1395812f3bf23b5e8fc7c190827d55a610da72ce55/pandas-2.3.3-cp313-cp313t-macosx_10_13_x86_64.whl", hash = "sha256:75ea25f9529fdec2d2e93a42c523962261e567d250b0013b16210e1d40d7c2e5", size = 12048227, upload-time = "2025-09-29T23:22:24.343Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/5a/f43efec3e8c0cc92c4663ccad372dbdff72b60bdb56b2749f04aa1d07d7e/pandas-2.3.3-cp313-cp313t-macosx_11_0_arm64.whl", hash = "sha256:74ecdf1d301e812db96a465a525952f4dde225fdb6d8e5a521d47e1f42041e21", size = 11411056, upload-time = "2025-09-29T23:22:37.762Z" },
-    { url = "https://files.pythonhosted.org/packages/46/b1/85331edfc591208c9d1a63a06baa67b21d332e63b7a591a5ba42a10bb507/pandas-2.3.3-cp313-cp313t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6435cb949cb34ec11cc9860246ccb2fdc9ecd742c12d3304989017d53f039a78", size = 11645189, upload-time = "2025-09-29T23:22:51.688Z" },
-    { url = "https://files.pythonhosted.org/packages/44/23/78d645adc35d94d1ac4f2a3c4112ab6f5b8999f4898b8cdf01252f8df4a9/pandas-2.3.3-cp313-cp313t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:900f47d8f20860de523a1ac881c4c36d65efcb2eb850e6948140fa781736e110", size = 12121912, upload-time = "2025-09-29T23:23:05.042Z" },
-    { url = "https://files.pythonhosted.org/packages/53/da/d10013df5e6aaef6b425aa0c32e1fc1f3e431e4bcabd420517dceadce354/pandas-2.3.3-cp313-cp313t-musllinux_1_2_aarch64.whl", hash = "sha256:a45c765238e2ed7d7c608fc5bc4a6f88b642f2f01e70c0c23d2224dd21829d86", size = 12712160, upload-time = "2025-09-29T23:23:28.57Z" },
-    { url = "https://files.pythonhosted.org/packages/bd/17/e756653095a083d8a37cbd816cb87148debcfcd920129b25f99dd8d04271/pandas-2.3.3-cp313-cp313t-musllinux_1_2_x86_64.whl", hash = "sha256:c4fc4c21971a1a9f4bdb4c73978c7f7256caa3e62b323f70d6cb80db583350bc", size = 13199233, upload-time = "2025-09-29T23:24:24.876Z" },
-    { url = "https://files.pythonhosted.org/packages/04/fd/74903979833db8390b73b3a8a7d30d146d710bd32703724dd9083950386f/pandas-2.3.3-cp314-cp314-macosx_10_13_x86_64.whl", hash = "sha256:ee15f284898e7b246df8087fc82b87b01686f98ee67d85a17b7ab44143a3a9a0", size = 11540635, upload-time = "2025-09-29T23:25:52.486Z" },
-    { url = "https://files.pythonhosted.org/packages/21/00/266d6b357ad5e6d3ad55093a7e8efc7dd245f5a842b584db9f30b0f0a287/pandas-2.3.3-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:1611aedd912e1ff81ff41c745822980c49ce4a7907537be8692c8dbc31924593", size = 10759079, upload-time = "2025-09-29T23:26:33.204Z" },
-    { url = "https://files.pythonhosted.org/packages/ca/05/d01ef80a7a3a12b2f8bbf16daba1e17c98a2f039cbc8e2f77a2c5a63d382/pandas-2.3.3-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:6d2cefc361461662ac48810cb14365a365ce864afe85ef1f447ff5a1e99ea81c", size = 11814049, upload-time = "2025-09-29T23:27:15.384Z" },
-    { url = "https://files.pythonhosted.org/packages/15/b2/0e62f78c0c5ba7e3d2c5945a82456f4fac76c480940f805e0b97fcbc2f65/pandas-2.3.3-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ee67acbbf05014ea6c763beb097e03cd629961c8a632075eeb34247120abcb4b", size = 12332638, upload-time = "2025-09-29T23:27:51.625Z" },
-    { url = "https://files.pythonhosted.org/packages/c5/33/dd70400631b62b9b29c3c93d2feee1d0964dc2bae2e5ad7a6c73a7f25325/pandas-2.3.3-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:c46467899aaa4da076d5abc11084634e2d197e9460643dd455ac3db5856b24d6", size = 12886834, upload-time = "2025-09-29T23:28:21.289Z" },
-    { url = "https://files.pythonhosted.org/packages/d3/18/b5d48f55821228d0d2692b34fd5034bb185e854bdb592e9c640f6290e012/pandas-2.3.3-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:6253c72c6a1d990a410bc7de641d34053364ef8bcd3126f7e7450125887dffe3", size = 13409925, upload-time = "2025-09-29T23:28:58.261Z" },
-    { url = "https://files.pythonhosted.org/packages/a6/3d/124ac75fcd0ecc09b8fdccb0246ef65e35b012030defb0e0eba2cbbbe948/pandas-2.3.3-cp314-cp314-win_amd64.whl", hash = "sha256:1b07204a219b3b7350abaae088f451860223a52cfb8a6c53358e7948735158e5", size = 11109071, upload-time = "2025-09-29T23:32:27.484Z" },
-    { url = "https://files.pythonhosted.org/packages/89/9c/0e21c895c38a157e0faa1fb64587a9226d6dd46452cac4532d80c3c4a244/pandas-2.3.3-cp314-cp314t-macosx_10_13_x86_64.whl", hash = "sha256:2462b1a365b6109d275250baaae7b760fd25c726aaca0054649286bcfbb3e8ec", size = 12048504, upload-time = "2025-09-29T23:29:31.47Z" },
-    { url = "https://files.pythonhosted.org/packages/d7/82/b69a1c95df796858777b68fbe6a81d37443a33319761d7c652ce77797475/pandas-2.3.3-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:0242fe9a49aa8b4d78a4fa03acb397a58833ef6199e9aa40a95f027bb3a1b6e7", size = 11410702, upload-time = "2025-09-29T23:29:54.591Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/88/702bde3ba0a94b8c73a0181e05144b10f13f29ebfc2150c3a79062a8195d/pandas-2.3.3-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a21d830e78df0a515db2b3d2f5570610f5e6bd2e27749770e8bb7b524b89b450", size = 11634535, upload-time = "2025-09-29T23:30:21.003Z" },
-    { url = "https://files.pythonhosted.org/packages/a4/1e/1bac1a839d12e6a82ec6cb40cda2edde64a2013a66963293696bbf31fbbb/pandas-2.3.3-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2e3ebdb170b5ef78f19bfb71b0dc5dc58775032361fa188e814959b74d726dd5", size = 12121582, upload-time = "2025-09-29T23:30:43.391Z" },
-    { url = "https://files.pythonhosted.org/packages/44/91/483de934193e12a3b1d6ae7c8645d083ff88dec75f46e827562f1e4b4da6/pandas-2.3.3-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:d051c0e065b94b7a3cea50eb1ec32e912cd96dba41647eb24104b6c6c14c5788", size = 12699963, upload-time = "2025-09-29T23:31:10.009Z" },
-    { url = "https://files.pythonhosted.org/packages/70/44/5191d2e4026f86a2a109053e194d3ba7a31a2d10a9c2348368c63ed4e85a/pandas-2.3.3-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:3869faf4bd07b3b66a9f462417d0ca3a9df29a9f6abd5d0d0dbab15dac7abe87", size = 13202175, upload-time = "2025-09-29T23:31:59.173Z" },
-]
-
-[[package]]
-name = "pandas"
 version = "3.0.5"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.14' and sys_platform == 'win32'",
-    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 dependencies = [
-    { name = "numpy", marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
-    { name = "python-dateutil", marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
-    { name = "tzdata", marker = "(sys_platform == 'emscripten' and extra == 'extra-14-rebase-toolkit-all') or (sys_platform == 'emscripten' and extra == 'extra-14-rebase-toolkit-hillclimb') or (sys_platform == 'win32' and extra == 'extra-14-rebase-toolkit-all') or (sys_platform == 'win32' and extra == 'extra-14-rebase-toolkit-hillclimb') or (sys_platform == 'emscripten' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources') or (sys_platform == 'win32' and extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "numpy" },
+    { name = "python-dateutil" },
+    { name = "tzdata", marker = "sys_platform == 'emscripten' or sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/be/4f/5f3422a2afec5ffc46308b79e53291365a93748b498ac2e58bead0197916/pandas-3.0.5.tar.gz", hash = "sha256:dca3734d6ab7c906e6730f0788b0a1dbb9f2467731f9711f77995c8e9d62d712", size = 4658219, upload-time = "2026-07-22T22:19:28.819Z" }
 wheels = [
@@ -1239,8 +1119,7 @@ dependencies = [
     { name = "google-cloud-bigquery" },
     { name = "numpy" },
     { name = "packaging" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "psutil" },
     { name = "pyarrow" },
     { name = "pydata-google-auth" },
@@ -1383,7 +1262,8 @@ name = "proto-plus"
 version = "1.28.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "protobuf" },
+    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
+    { name = "protobuf", version = "7.35.1", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/26/6a/056256feb4bd000869aba5c16cf2aa911572ca2a2feb185f86e457b5171e/proto_plus-1.28.3.tar.gz", hash = "sha256:5f91b30dafa6bb38d432c5557a6ee1d35ffd40b4b1e0e3ca27260448560b91d9", size = 58051, upload-time = "2026-08-06T06:24:55.581Z" }
 wheels = [
@@ -1392,8 +1272,48 @@ wheels = [
 
 [[package]]
 name = "protobuf"
+version = "6.33.6"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.15' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
+    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/66/70/e908e9c5e52ef7c3a6c7902c9dfbb34c7e29c25d2f81ade3856445fd5c94/protobuf-6.33.6.tar.gz", hash = "sha256:a6768d25248312c297558af96a9f9c929e8c4cee0659cb07e780731095f38135", size = 444531, upload-time = "2026-03-18T19:05:00.988Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fc/9f/2f509339e89cfa6f6a4c4ff50438db9ca488dec341f7e454adad60150b00/protobuf-6.33.6-cp310-abi3-win32.whl", hash = "sha256:7d29d9b65f8afef196f8334e80d6bc1d5d4adedb449971fefd3723824e6e77d3", size = 425739, upload-time = "2026-03-18T19:04:48.373Z" },
+    { url = "https://files.pythonhosted.org/packages/76/5d/683efcd4798e0030c1bab27374fd13a89f7c2515fb1f3123efdfaa5eab57/protobuf-6.33.6-cp310-abi3-win_amd64.whl", hash = "sha256:0cd27b587afca21b7cfa59a74dcbd48a50f0a6400cfb59391340ad729d91d326", size = 437089, upload-time = "2026-03-18T19:04:50.381Z" },
+    { url = "https://files.pythonhosted.org/packages/5c/01/a3c3ed5cd186f39e7880f8303cc51385a198a81469d53d0fdecf1f64d929/protobuf-6.33.6-cp39-abi3-macosx_10_9_universal2.whl", hash = "sha256:9720e6961b251bde64edfdab7d500725a2af5280f3f4c87e57c0208376aa8c3a", size = 427737, upload-time = "2026-03-18T19:04:51.866Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/90/b3c01fdec7d2f627b3a6884243ba328c1217ed2d978def5c12dc50d328a3/protobuf-6.33.6-cp39-abi3-manylinux2014_aarch64.whl", hash = "sha256:e2afbae9b8e1825e3529f88d514754e094278bb95eadc0e199751cdd9a2e82a2", size = 324610, upload-time = "2026-03-18T19:04:53.096Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/ca/25afc144934014700c52e05103c2421997482d561f3101ff352e1292fb81/protobuf-6.33.6-cp39-abi3-manylinux2014_s390x.whl", hash = "sha256:c96c37eec15086b79762ed265d59ab204dabc53056e3443e702d2681f4b39ce3", size = 339381, upload-time = "2026-03-18T19:04:54.616Z" },
+    { url = "https://files.pythonhosted.org/packages/16/92/d1e32e3e0d894fe00b15ce28ad4944ab692713f2e7f0a99787405e43533a/protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl", hash = "sha256:e9db7e292e0ab79dd108d7f1a94fe31601ce1ee3f7b79e0692043423020b0593", size = 323436, upload-time = "2026-03-18T19:04:55.768Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/72/02445137af02769918a93807b2b7890047c32bfb9f90371cbc12688819eb/protobuf-6.33.6-py3-none-any.whl", hash = "sha256:77179e006c476e69bf8e8ce866640091ec42e1beb80b213c3900006ecfba6901", size = 170656, upload-time = "2026-03-18T19:04:59.826Z" },
+]
+
+[[package]]
+name = "protobuf"
 version = "7.35.1"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.14' and sys_platform == 'win32'",
+    "python_full_version >= '3.14' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
+    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/da/01/9ef0afd7999eb9badb3a768b4aedd78c86d4c65cfaf1958ab276199e76b4/protobuf-7.35.1.tar.gz", hash = "sha256:ce115a26fe0c39a2c29973d914d327e516a6455464489fe3cd1e51a1b354f81a", size = 458717, upload-time = "2026-06-11T21:55:40.257Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/10/03/8aeeb7458d22546bf64b5250ca1daeb5ff757d900e8e4a7476c6f0db843e/protobuf-7.35.1-cp310-abi3-macosx_10_9_universal2.whl", hash = "sha256:24f857477359a85c0c235261b8ba905fd51b2562f4a64ca1df5473f29850cbf6", size = 433226, upload-time = "2026-06-11T21:55:31.719Z" },
@@ -1440,8 +1360,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "h5py" },
     { name = "numpy" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pytz" },
     { name = "requests" },
     { name = "scipy" },
@@ -1755,19 +1674,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyopenssl"
-version = "26.4.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "cryptography" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/3f/e8/7325d258199b159eb2c03fe32107533e2832e70e63f4fb88a6aa00023201/pyopenssl-26.4.0.tar.gz", hash = "sha256:28dfcce0162b9211413e26dfbfdf1d24317fbeba18fc93c12400a1856b2a0bc7", size = 182046, upload-time = "2026-08-01T19:50:50.512Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/51/ad/2cf6d3fa2fae5c79e1ed9960c0d42badd0f94d81dd12b50604cdc839e648/pyopenssl-26.4.0-py3-none-any.whl", hash = "sha256:f0eb0cb2d581d3ad2b9c489468485e7f2ab6727d08401bcf9d824c3caddf3c1c", size = 56026, upload-time = "2026-08-01T19:50:48.94Z" },
-]
-
-[[package]]
 name = "pyparsing"
 version = "3.3.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1837,7 +1743,7 @@ name = "pytest"
 version = "9.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1933,10 +1839,11 @@ all = [
     { name = "databricks-sql-connector" },
     { name = "db-dtypes" },
     { name = "energydatamodel" },
-    { name = "google-cloud-bigquery", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-all' or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
-    { name = "hillclimb", extra = ["emflow"], marker = "extra == 'extra-14-rebase-toolkit-all' or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "google-cloud-bigquery", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' and (extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "hillclimb", extra = ["emflow"], marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' and (extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources')" },
     { name = "huggingface-hub" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
+    { name = "polars" },
     { name = "pyarrow" },
     { name = "pyodbc" },
     { name = "sdflow" },
@@ -1944,25 +1851,22 @@ all = [
 bigquery = [
     { name = "db-dtypes" },
     { name = "google-cloud-bigquery", extra = ["pandas"] },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
 ]
 data = [
     { name = "energydatamodel" },
 ]
 databricks = [
     { name = "databricks-sql-connector" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pyarrow" },
 ]
 fabric = [
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pyodbc" },
 ]
 hillclimb = [
-    { name = "hillclimb", extra = ["emflow"], marker = "extra == 'extra-14-rebase-toolkit-hillclimb' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "hillclimb", extra = ["emflow"], marker = "extra == 'extra-14-rebase-toolkit-hillclimb' or extra == 'extra-14-rebase-toolkit-all' and (extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources')" },
 ]
 huggingface = [
     { name = "huggingface-hub" },
@@ -1972,24 +1876,28 @@ modeling = [
 ]
 snowflake = [
     { name = "cryptography" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
     { name = "pyarrow" },
-    { name = "snowflake-connector-python", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-snowflake' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "snowflake-connector-python", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-snowflake' or (extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb') and extra == 'extra-14-rebase-toolkit-sources'" },
 ]
 sources = [
     { name = "cryptography" },
     { name = "databricks-sql-connector" },
     { name = "db-dtypes" },
-    { name = "google-cloud-bigquery", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-sources' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake')" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "google-cloud-bigquery", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-sources' or (extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb') and extra == 'extra-14-rebase-toolkit-snowflake'" },
+    { name = "pandas" },
     { name = "pyarrow" },
     { name = "pyodbc" },
-    { name = "snowflake-connector-python", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-sources' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake')" },
+    { name = "snowflake-connector-python", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-sources' or (extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb') and extra == 'extra-14-rebase-toolkit-snowflake'" },
+]
+validation = [
+    { name = "polars" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "pillow" },
+    { name = "polars" },
     { name = "pytest" },
     { name = "ruff" },
     { name = "ty" },
@@ -2012,6 +1920,8 @@ requires-dist = [
     { name = "pandas", marker = "extra == 'databricks'", specifier = ">=2.0" },
     { name = "pandas", marker = "extra == 'fabric'", specifier = ">=2.0" },
     { name = "pandas", marker = "extra == 'snowflake'", specifier = ">=2.0" },
+    { name = "polars", marker = "extra == 'all'", specifier = ">=1.30" },
+    { name = "polars", marker = "extra == 'validation'", specifier = ">=1.30" },
     { name = "pyarrow", marker = "extra == 'databricks'", specifier = ">=14.0" },
     { name = "pyarrow", marker = "extra == 'snowflake'", specifier = ">=14.0" },
     { name = "pyodbc", marker = "extra == 'fabric'", specifier = ">=5.1" },
@@ -2031,11 +1941,12 @@ requires-dist = [
     { name = "typer", specifier = ">=0.25.1" },
     { name = "websockets", specifier = ">=13" },
 ]
-provides-extras = ["data", "huggingface", "modeling", "hillclimb", "snowflake", "databricks", "bigquery", "fabric", "sources", "all"]
+provides-extras = ["data", "huggingface", "modeling", "hillclimb", "validation", "snowflake", "databricks", "bigquery", "fabric", "sources", "all"]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "pillow", specifier = ">=12.2.0" },
+    { name = "polars", specifier = ">=1.30" },
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "ruff", specifier = ">=0.8.0" },
     { name = "ty", specifier = ">=0.0.1a19" },
@@ -2105,18 +2016,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/49/71/9b29d6b87cef468d697f43c6a91e3fae4a80185779d7d5a4ef27d173439f/ruff-0.15.17-py3-none-win32.whl", hash = "sha256:596065960ab1ff593f744220c9fe6580eda00a95003cffa9f4048bb5b1bf0392", size = 10925574, upload-time = "2026-06-11T17:54:55.723Z" },
     { url = "https://files.pythonhosted.org/packages/3d/b2/8fc77f3723228836fa5d12497eb71c808f83782e10d058d2b15cfa14640b/ruff-0.15.17-py3-none-win_amd64.whl", hash = "sha256:6769e5fa1710b179b92e0bfa5a51735b35baea9013dadb06d5f44cbcf9547084", size = 12058788, upload-time = "2026-06-11T17:54:41.042Z" },
     { url = "https://files.pythonhosted.org/packages/2d/c7/c53e8dbff9c9dc4b7928773421ae294a5d28fcb8dcda1a089579d3a7e510/ruff-0.15.17-py3-none-win_arm64.whl", hash = "sha256:f3be1fbb34bcdfd146240d8fb92a709d4c2c8191348580a3c044ec60fa0b4456", size = 11355275, upload-time = "2026-06-11T17:54:43.635Z" },
-]
-
-[[package]]
-name = "s3transfer"
-version = "0.19.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "botocore" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/49/c5/0a5ce655109cb96b8dfad36908a4e108d15f5dc2eff8fbc3146c4312e704/s3transfer-0.19.3.tar.gz", hash = "sha256:8326acc3d056d7f7b8a37110c7d2aea41f67e83f6ae79cd3b5fbcca34c726406", size = 166087, upload-time = "2026-10-19T19:19:49.751Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e2/a4/88f9e10498759121060b8050a1554753dfc04df39bbbcc7aad9ecc8d9440/s3transfer-0.19.3-py3-none-any.whl", hash = "sha256:24eb7535804306355e31c952a90022bf5b2f9d760f9a11062c7493a217c08553", size = 90252, upload-time = "2026-10-19T19:19:48.309Z" },
 ]
 
 [[package]]
@@ -2228,8 +2127,7 @@ dependencies = [
     { name = "gymnasium" },
     { name = "huggingface-hub" },
     { name = "numpy" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources'" },
-    { name = "pandas", version = "3.0.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' or (extra != 'extra-14-rebase-toolkit-snowflake' and extra != 'extra-14-rebase-toolkit-sources')" },
+    { name = "pandas" },
     { name = "pyarrow" },
     { name = "pyyaml" },
 ]
@@ -2318,59 +2216,53 @@ wheels = [
 
 [[package]]
 name = "snowflake-connector-python"
-version = "4.7.2"
+version = "5.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "asn1crypto" },
-    { name = "boto3" },
-    { name = "botocore" },
-    { name = "certifi" },
-    { name = "charset-normalizer" },
     { name = "cryptography" },
-    { name = "filelock" },
-    { name = "idna" },
-    { name = "packaging" },
-    { name = "platformdirs" },
-    { name = "pyjwt" },
-    { name = "pyopenssl" },
+    { name = "protobuf", version = "6.33.6", source = { registry = "https://pypi.org/simple" } },
     { name = "pytz" },
-    { name = "requests" },
-    { name = "sortedcontainers" },
     { name = "tomlkit" },
-    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/73/e6e45343dd133207a6f710a88e0675ae69f8c12c23efe7f192448bbdace9/snowflake_connector_python-4.7.2.tar.gz", hash = "sha256:c261b73b8dbe3f3d5b9bfdc19196f38e3eade42cb2f24322b7a2bb60fef76534", size = 954059, upload-time = "2026-08-07T13:59:54.061Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/46/06/9e3bb04e13261fe973cfcb447514b1e3be923da5defa7ccf8bf207b0571b/snowflake_connector_python-5.4.0.tar.gz", hash = "sha256:66358cb2daf4e0c57ebdf8817796c69ce80df432a30a5506889e4e5cbcd01e8f", size = 2276105, upload-time = "2026-12-11T16:00:48.361Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e8/17/a3f4c38a4535b137139a353e60874c83e22eea535b37ce43651191ac5d1f/snowflake_connector_python-4.7.2-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:4d19ab07f57ec14d074086d7a4eadb51b32e75b37c91e9893ad3702ecd2e3505", size = 1181036, upload-time = "2026-08-07T14:00:02.642Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/2b/c9446d830f33961ea7c86b4b5343a0fefda3882a31f577d74025ee8d26f5/snowflake_connector_python-4.7.2-cp312-cp312-macosx_15_0_x86_64.whl", hash = "sha256:1d94f27d67520e6729709114ee00916d89defa909d4cd456d53fe6106dc14df1", size = 1193269, upload-time = "2026-08-07T14:00:04.337Z" },
-    { url = "https://files.pythonhosted.org/packages/e6/b5/0cee4d1d6ddd268c2443b2c3e8e2a98139198746525bcf73a1da876d940e/snowflake_connector_python-4.7.2-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:243c4e2621a58a34909a7863bbffaa886870c9fe19e88804a608660fb775f025", size = 2915086, upload-time = "2026-08-07T13:59:45.446Z" },
-    { url = "https://files.pythonhosted.org/packages/29/2b/a52387d5abd5988498deeee502c3889b576f21e486f128115ce548006517/snowflake_connector_python-4.7.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:24e7a787cae7745756cb25c829e4fef1b828d2872dd70e0e31ff37a9323a62c7", size = 2947242, upload-time = "2026-08-07T13:59:46.904Z" },
-    { url = "https://files.pythonhosted.org/packages/e5/29/4cc9353e21ec19570ac2916ed15a237d9cd42675ad70d7b9aa3dd2be6ea7/snowflake_connector_python-4.7.2-cp312-cp312-win_amd64.whl", hash = "sha256:d7b1eabecdeaff6b0df8f583dc1b7a8bbd92e996e29212c324013e4ad7662c75", size = 5419590, upload-time = "2026-08-07T14:00:16.379Z" },
-    { url = "https://files.pythonhosted.org/packages/93/c5/12defd8c0022ded5a11d3e2204ee52c0484654a869db3d2bf9027c7d2384/snowflake_connector_python-4.7.2-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:9cb47d1d4881fe7338af91a38029c68926fab016b58fb6963954492257e2a1d9", size = 1179960, upload-time = "2026-08-07T14:00:05.802Z" },
-    { url = "https://files.pythonhosted.org/packages/9f/70/b5ccddf8b3689455a3652f71eba16b35753dd90dc6936a1f0905c41a4db9/snowflake_connector_python-4.7.2-cp313-cp313-macosx_15_0_x86_64.whl", hash = "sha256:06281d6f66e857b4d8362fc0738600dafd635da1c1cf91537f0cd57f658ec1ec", size = 1192786, upload-time = "2026-08-07T14:00:07.207Z" },
-    { url = "https://files.pythonhosted.org/packages/3a/0f/839bcabc5231daf009db958b11838fd991f68f7de137bb3918f8e5368de4/snowflake_connector_python-4.7.2-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0771229b11862b0eac60d8a771c66af79b5c3248b5200ad2898217ab4c7d385b", size = 2886123, upload-time = "2026-08-07T13:59:48.314Z" },
-    { url = "https://files.pythonhosted.org/packages/e6/77/85754d5a5f3ba7f11a3f0aa569b2edd2429aa96f2342486b1da4530329c6/snowflake_connector_python-4.7.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:eb1e56efaaf258bb8a28968bbebea82488a02a2ffda354e65ea7921935289a19", size = 2918812, upload-time = "2026-08-07T13:59:49.747Z" },
-    { url = "https://files.pythonhosted.org/packages/e8/01/9015c0918f4146281c2d36f72069a9ec538b4165bddb2b5cd3bc9ff4f24c/snowflake_connector_python-4.7.2-cp313-cp313-win_amd64.whl", hash = "sha256:17f9cee8985b726afe027920b2842c41b0c52280747d37efa1643c3f77fd5505", size = 5419347, upload-time = "2026-08-07T14:00:18.013Z" },
-    { url = "https://files.pythonhosted.org/packages/a0/9e/d768063750fd8e155311414580b79f35552e95b72f1bcbb702f9e577a5bc/snowflake_connector_python-4.7.2-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:9b5a3860bf4350786c35ffaac0ba60f7b13ef72d6296d23b28e356be1fe938c9", size = 1180582, upload-time = "2026-08-07T14:00:08.808Z" },
-    { url = "https://files.pythonhosted.org/packages/01/40/fcff393b5b6de392931e43c5ca17298e59aaf8fd89b34189748af8166bc9/snowflake_connector_python-4.7.2-cp314-cp314-macosx_15_0_x86_64.whl", hash = "sha256:89e19d070ce884a370a2fa6273fcba8c8e1d7fe7c57861ba15ef92be603dfe19", size = 1192907, upload-time = "2026-08-07T14:00:10.44Z" },
-    { url = "https://files.pythonhosted.org/packages/2c/c2/b2e0676e2637d612e45e711eb3cbd17be3ffa60ea64ff5d7fea8f9ef6261/snowflake_connector_python-4.7.2-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ebae2ff7311e9f383ce805d790b6b85cb9a30fe81b1b5dc56d96fe92cd6b5df", size = 2885786, upload-time = "2026-08-07T13:59:51.11Z" },
-    { url = "https://files.pythonhosted.org/packages/ec/cb/a8918acef070f833800c1d3c8221610efffe2c8f0d087e69c81d01c33d39/snowflake_connector_python-4.7.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3751daec1a0f05470d6419ddf068f11e3b4d464d683ee4d0b8749a9a0c0605b8", size = 2914542, upload-time = "2026-08-07T13:59:52.624Z" },
-    { url = "https://files.pythonhosted.org/packages/2f/0f/e1556f2501b538875c7d3f656f91b5c1ea66d6b88c33ec611b835c4933c5/snowflake_connector_python-4.7.2-cp314-cp314-win_amd64.whl", hash = "sha256:b06b910ff3965bad9c389e1b423837503c5e29f0bc51a9cec7ba8a3df92e6ca8", size = 5478102, upload-time = "2026-08-07T14:00:19.752Z" },
+    { url = "https://files.pythonhosted.org/packages/71/93/31b8ab9f56d4f07a0fccb474ac1947d8e161e8644f2c14c7c53ef122a797/snowflake_connector_python-5.4.0-cp312-cp312-macosx_10_14_x86_64.whl", hash = "sha256:57ae772379c71e58959ebd8a68a96fa655228fd863862a50c651acef41acf1ca", size = 13671588, upload-time = "2026-12-11T15:37:16.449Z" },
+    { url = "https://files.pythonhosted.org/packages/d4/12/83c9a1317f870dbb22e1faad2e1a08ffa4e0889029d9028f5bba1903cee2/snowflake_connector_python-5.4.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:b1c760a50120f3bb60478940ab68700bb371086de99a9bc3db7ed4768b8c5a5d", size = 12348565, upload-time = "2026-12-11T15:37:00.073Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/57/ee3bef9c47cfb48649f31ea027d825d243f6f004bdb3ec5979e8ceedf55f/snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:f60edde905ecff86dc0521b379fce3ff1a65d0f9149a728f9d510893185b0a49", size = 16860168, upload-time = "2026-12-11T16:00:11.81Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/bb/1c125dc2250e83d547663637bb1f4ebea32abc9424f306f173dff8e18c0e/snowflake_connector_python-5.4.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:f8795d0506095b36ac4321867df0cddbb94625306df8f06200cc3f57317f6071", size = 17944424, upload-time = "2026-12-11T15:59:53.214Z" },
+    { url = "https://files.pythonhosted.org/packages/98/f1/e5135181cd660842ec8ec162082feccfaf2f35aa1602737b5e02631a7eb6/snowflake_connector_python-5.4.0-cp312-cp312-win_amd64.whl", hash = "sha256:2c283e3ee98a808b0591abe647d4f3a6fb2bb70fc4d3006d585d95a7ccd41d53", size = 14188866, upload-time = "2026-12-11T16:00:30.884Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/4b/a4c074de2ae4cdc80d9afa4691b4659b65d8841c63c51d6693e8fa1d05ae/snowflake_connector_python-5.4.0-cp312-cp312-win_arm64.whl", hash = "sha256:efcf71ef39cb3b189ae2cd8f78cda29ee594cf61b69717284fd870cedbac4356", size = 13366550, upload-time = "2026-12-11T16:00:46.469Z" },
+    { url = "https://files.pythonhosted.org/packages/99/fe/56bfdc33fb149dafcaa46d2786e00b16eb40094600fa2050e0bf61d99287/snowflake_connector_python-5.4.0-cp313-cp313-macosx_10_14_x86_64.whl", hash = "sha256:68c8000d15f4f9c53d2fd132ed466727ddbc6f04e5842c940aa9924a8ebbf580", size = 13836930, upload-time = "2026-12-11T15:59:38.311Z" },
+    { url = "https://files.pythonhosted.org/packages/cf/e4/23ba670829832f30ab2853a007957918d7e4aa87247bfa5c5becf8e8d5d8/snowflake_connector_python-5.4.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:dce96b768b96764ece1d4fb6bc19470e920bc0e01d0c1f3b101acca1f50ebec2", size = 12504599, upload-time = "2026-12-11T15:37:02.335Z" },
+    { url = "https://files.pythonhosted.org/packages/01/89/40032e6cf87d7861ebf65f42049526e903f777fe2ad83471d20068d1935a/snowflake_connector_python-5.4.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:e8931bdcbce367e5c96faa1620cd77945cbf3806381815fb7141b83386d257a4", size = 18694054, upload-time = "2026-12-11T16:00:14.544Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/bf/b6571dde3e65d9151082826e11a6564859227f520e3b51701b64899b053d/snowflake_connector_python-5.4.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:ab587dab6e0afdcedc423f3c620be1dc619e0ed65076e1554edfdee2ad01db50", size = 19829803, upload-time = "2026-12-11T15:59:55.682Z" },
+    { url = "https://files.pythonhosted.org/packages/64/92/3a897cf388b797c9cdc1b99926b1ea536d3ec75c09f24688409089614377/snowflake_connector_python-5.4.0-cp313-cp313-win_amd64.whl", hash = "sha256:fed823c69f50086f08b1ad09a98acf0f09bf377d82f8af2e0c0530fedb764c1e", size = 14278804, upload-time = "2026-12-11T16:00:33.135Z" },
+    { url = "https://files.pythonhosted.org/packages/35/bc/72e6d38435cbe63c72c9bf3c6425e5ca7b4ab75f38cf345d61a4622b09d2/snowflake_connector_python-5.4.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:ed144248118e5623c293d2b1357501b13540a7b67813fb1fa3e211dec1c919c3", size = 14005315, upload-time = "2026-12-11T15:59:40.625Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/d5/f3a1a0856faa68967feb99eaf7bfbcc4105e869d919dc0a41019dd6f02f7/snowflake_connector_python-5.4.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:e9d130e7e6d1fa1e8a502253ff1309afbf9d0559425720130e9bbed4ecda46b9", size = 12663984, upload-time = "2026-12-11T15:37:05.088Z" },
+    { url = "https://files.pythonhosted.org/packages/48/9b/195ee2fd30eb04ac4be8e850e7ee0bcd4a26532ab1d8eca651b2b31838e5/snowflake_connector_python-5.4.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:3c717a6ff7c3328c8ecdb5f5c2b214d7c9707c5c41870bb734603840203c6716", size = 20527385, upload-time = "2026-12-11T16:00:17.203Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/29/c9f6fe1b813e2dfc8e8dc1d31acfeb0a222afa9f687016fbd6b674c232f8/snowflake_connector_python-5.4.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:2ea1b41f8e59ea023008c168b34f07bd6573a1d06d30181f6e748582cabbf7da", size = 21713475, upload-time = "2026-12-11T15:59:58.398Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/c5/40868eb1a463af6ce6dbf95c2728a6108cf1c3c6e6ae0d05b506c4554a73/snowflake_connector_python-5.4.0-cp314-cp314-win_amd64.whl", hash = "sha256:a20552441056caa750e66cf12291d8916fee9b5d61064581290b0d5f1c4d00a0", size = 14930347, upload-time = "2026-12-11T16:00:35.756Z" },
+    { url = "https://files.pythonhosted.org/packages/78/b8/55bb72bcbad0d6e8a4925504c4691b9f344778083e38284530b6960c7a38/snowflake_connector_python-5.4.0-cp314-cp314t-macosx_10_15_x86_64.whl", hash = "sha256:dff688246248165bf1bd881308fdcf453c98e3335cfe3a49103efe31abf9217a", size = 14169992, upload-time = "2026-12-11T15:59:42.67Z" },
+    { url = "https://files.pythonhosted.org/packages/54/fb/c7ea122a7519f9cbc1b6714b84ca1f201f471789318d0520d35529a15190/snowflake_connector_python-5.4.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:4fa48fac78d3b491c553d85ec382acfdd4483dfca99be0211b632215cd148e5c", size = 12821159, upload-time = "2026-12-11T15:37:07.2Z" },
+    { url = "https://files.pythonhosted.org/packages/f9/3a/879b2d8eda3b411b86eb9afec8c5d21acf2278fa3fed470ef81a938b7bf8/snowflake_connector_python-5.4.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:003f1c235067edf2eccd6b8b1064f52068890c54888b7bfa6650d178df456f72", size = 22448456, upload-time = "2026-12-11T16:00:19.957Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/b4/3c19d527971d29799f4891cfb1735a779f8bb9c19de4172e6c4c14fd88b4/snowflake_connector_python-5.4.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:399747f155175a4463fe5f179b9a93251805bc35f6f90d8c458c83f41e950729", size = 23673819, upload-time = "2026-12-11T16:00:01.021Z" },
+    { url = "https://files.pythonhosted.org/packages/69/fa/cfda1e156718f85337f02ef1a4a22ec9bc314fe3d0990f5cb66e9b239b75/snowflake_connector_python-5.4.0-cp314-cp314t-win_amd64.whl", hash = "sha256:a7c815a324088d11104c70967935dff2519aafe925400aee2ba74af527f9625b", size = 15028168, upload-time = "2026-12-11T16:00:38.083Z" },
+    { url = "https://files.pythonhosted.org/packages/16/1e/9bfe4817a403fdec38bf7806ed55e9b8794bc82185955cdc4320ba792e5b/snowflake_connector_python-5.4.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:647d5eca22137a798e85b1fea4f3c075c8495ad82061efda65c84ff836020bb8", size = 14340573, upload-time = "2026-12-11T15:59:44.754Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/88/5c7f861feb21d0c0ae72dd54614b2af9928e2ac496889dc3d61c1d22054f/snowflake_connector_python-5.4.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:9396083e6dbab8584885f61d9d21fb928f43294188c353a779f50c38a1031fb4", size = 12981683, upload-time = "2026-12-11T15:37:09.406Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/54/85a08f748dd1aa48010879f95a9ab524d944cbd65b64dc41ed7b779d4a95/snowflake_connector_python-5.4.0-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:42d609ffd10eeb5c0a790e0491f2815e4aa7c7d01ec6fdbcf7a806170856f112", size = 24285871, upload-time = "2026-12-11T16:00:22.74Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/74/34c27cbe27138f796792bf0e6efb81babffa3d5e6ee50319c717e37d685a/snowflake_connector_python-5.4.0-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:bd41840e5ad3ec9f3984b4e7e83fc2b0e0cb58e53d1662a1091392ef90b790f3", size = 25558821, upload-time = "2026-12-11T16:00:03.982Z" },
+    { url = "https://files.pythonhosted.org/packages/73/a3/c6569de3aca6f9f5e579b133d11f0f97e95d278d991834df55dc807ea379/snowflake_connector_python-5.4.0-cp315-cp315-win_amd64.whl", hash = "sha256:8ab1fad8ea301a351d0b20d0777b3b0f1eb8dcb2862862b04600d1e3a9120730", size = 15122068, upload-time = "2026-12-11T16:00:40.335Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/e9/dd7d2afb8ab78a520c0d74b0748db3101590cf5a8005d7fe2e31a89a0abb/snowflake_connector_python-5.4.0-cp315-cp315t-macosx_10_15_x86_64.whl", hash = "sha256:d5b15179b3794e1bbd617420a73f2d886512e2daeb982d016fdf652dda8a80dd", size = 14504942, upload-time = "2026-12-11T15:59:47.719Z" },
+    { url = "https://files.pythonhosted.org/packages/05/6c/5e43e01ae70e4cb142556770e4bc20b088e54722917f71971009c41cc191/snowflake_connector_python-5.4.0-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:2f6f0bfb9aa4b522fc726f9cfbcd5cecbcce101ca77e24f9925be00044db23f0", size = 13138249, upload-time = "2026-12-11T15:37:11.672Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/ff/8d4052d461786c51511e9e7dfb4cb7be02c1ae6b980df1b54232634e73dd/snowflake_connector_python-5.4.0-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:861f6bbff515d9d5c6b64875e8b7dd75d4fccc3f0ad3a70e2cd0ea8e3633e1c3", size = 26201669, upload-time = "2026-12-11T16:00:25.494Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/0b/5a411e72e56d778e1e8394dc32a69ef94995a9313a7ee4ea215d78236964/snowflake_connector_python-5.4.0-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:23fefb77fc4e9311c96bcece4fb7a6c774ac1343231fe90f5192a16455b12f16", size = 27514575, upload-time = "2026-12-11T16:00:06.633Z" },
+    { url = "https://files.pythonhosted.org/packages/0c/ce/799371c6b574c787e30afb4206ca2d939a12a258c8f2573c12842902c6f3/snowflake_connector_python-5.4.0-cp315-cp315t-win_amd64.whl", hash = "sha256:9bfa464986d8bef3eb0c667c3ab2ef7facbddcdeeaf34be957f7f6caee622fdb", size = 15219081, upload-time = "2026-12-11T16:00:42.527Z" },
 ]
 
 [package.optional-dependencies]
 pandas = [
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" } },
+    { name = "pandas" },
     { name = "pyarrow" },
-]
-
-[[package]]
-name = "sortedcontainers"
-version = "2.4.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/e8/c4/ba2f8066cceb6f23394729afe52f3bf7adec04bf9ed2c820b39e19299111/sortedcontainers-2.4.0.tar.gz", hash = "sha256:25caa5a06cc30b6b83d11423433f65d1f9d76c4c6a0c90e3379eaa43b9bfdb88", size = 30594, upload-time = "2021-05-16T22:03:42.897Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl", hash = "sha256:a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0", size = 29575, upload-time = "2021-05-16T22:03:41.177Z" },
 ]
 
 [[package]]
@@ -2454,7 +2346,7 @@ name = "tqdm"
 version = "4.68.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-all' and extra == 'extra-14-rebase-toolkit-sources') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-snowflake') or (extra == 'extra-14-rebase-toolkit-hillclimb' and extra == 'extra-14-rebase-toolkit-sources')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/05/0d5260f1f1ca784f4a4a0def9cbe6affe587f5b4025328d446c3d67765f4/tqdm-4.68.2.tar.gz", hash = "sha256:89c230e8dbc67c7615c142487111222f878c77427ea09549960f62389e258add", size = 171923, upload-time = "2026-06-09T13:26:42.539Z" }
 wheels = [

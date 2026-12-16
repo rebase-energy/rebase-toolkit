@@ -27,6 +27,13 @@
 
 ### Added
 
+- **`rb.Validator` and `rb.ModelChain`: check a time series value by value.** A validator
+  declares its settings with `rb.setting(...)` and returns an `rb.CleaningResult`: the
+  cleaned series, and a flag with a reason for every finding. A chain runs several in
+  order, gives one outcome per step, and keeps the results so far when a step fails.
+  `quantity="wind-speed"` gives the validators a unit and physical limits (`rb.Quantity`
+  for your own). The SDK holds the framework only, no ready-made validators. Needs polars:
+  `pip install "rebase-toolkit[validation]"`.
 - **`Function.map(..., priority=...)` and `step.map(..., priority=...)` run one map at
   another priority.** `"batch"`, `"standard"` or `"interactive"` overrides the declared
   priority for that map only, and `None` (the default) keeps it. The value is checked before

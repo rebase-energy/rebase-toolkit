@@ -28,6 +28,7 @@ def test_rebase_alias_extras_forward_to_toolkit_extras() -> None:
             "huggingface",
             "modeling",
             "hillclimb",
+            "validation",
             "snowflake",
             "databricks",
             "bigquery",
