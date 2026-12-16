@@ -33,6 +33,9 @@ modeling = [
 hillclimb = [
     "rebase-toolkit[hillclimb]==0.10.0",
 ]
+validation = [
+    "rebase-toolkit[validation]==0.10.0",
+]
 snowflake = [
     "rebase-toolkit[snowflake]==0.10.0",
 ]

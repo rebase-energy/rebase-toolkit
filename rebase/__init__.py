@@ -79,9 +79,29 @@ from rebase.runtime import RunContext, current_run, worker_state
 from rebase.stitch import Exclude, Layer, StitchError, stitch
 from rebase.tasks import Task, TaskReportingError, task
 from rebase.timing import Duration, ForecastWindow
+from rebase.validation import (
+    CleaningResult,
+    ModelChain,
+    Quantity,
+    SeriesContext,
+    StepOutcome,
+    Validator,
+    ValidatorInput,
+    empty_flags,
+    setting,
+)
 from rebase.version import __version__
 
 __all__ = [
+    "CleaningResult",
+    "ModelChain",
+    "Quantity",
+    "SeriesContext",
+    "StepOutcome",
+    "Validator",
+    "ValidatorInput",
+    "empty_flags",
+    "setting",
     "Client",
     "Column",
     "Contract",
