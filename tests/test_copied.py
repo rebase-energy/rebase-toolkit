@@ -278,3 +278,11 @@ def test_the_list_is_read_at_the_newest_commit(monkeypatch: pytest.MonkeyPatch, 
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, stdout=answer))
     copied.Library()
     assert seen == [f"https://raw.githubusercontent.com/rebase-energy/rebase-models/{read_at}/releases.json"]
+
+
+def test_leftovers_of_a_removed_copy_are_not_in_the_way(theirs: Path) -> None:
+    cache = theirs / "other" / "a_check" / "__pycache__"
+    cache.mkdir(parents=True)
+    (cache / "model.pyc").write_bytes(b"1")
+    result = runner.invoke(app, ["add", "a-check", "-d", "other"])
+    assert result.exit_code == 0, result.output

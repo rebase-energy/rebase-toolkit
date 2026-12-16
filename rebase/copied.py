@@ -272,7 +272,7 @@ def add(specs: list[str], directory: Path, library: Library) -> list[tuple[Path,
             raise CopiedModelError(f'"{name}" is not a model\'s name; they look like validate-values-between')
         release = library.release(name, version or None)
         folder = directory / name.replace("-", "_")
-        if folder.exists():
+        if folder.exists() and (not folder.is_dir() or read_files(folder)):  # leftovers such as __pycache__ are nothing
             raise CopiedModelError(f"{folder} already exists. Use `rebase update {name}` to get a newer version")
         chosen[folder] = release, library.files(release)
     for folder, (_, files) in chosen.items():
