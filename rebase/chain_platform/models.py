@@ -38,7 +38,9 @@ def step_model(model: Validator) -> dict[str, str | None] | None:
         return None
     folder = Path(source).parent
     described = folder / MODEL_FILE
-    if not described.is_file():
+    # The top of a repository is not a model's folder, also when it holds a ``model.toml``:
+    # taking its fingerprint would read the whole repository.
+    if not described.is_file() or (folder / ".git").exists():
         return None
     try:
         data: dict[str, Any] = tomllib.loads(described.read_text(encoding="utf-8"))

@@ -99,3 +99,19 @@ def test_the_recorded_chain_is_the_chains_own_data_with_each_steps_model(demo):
     assert recorded["steps"][0].pop("model") == step_model(kind())
     assert recorded == chain.to_dict()
     assert "model" not in recorded["steps"][1]
+
+
+def test_a_repository_root_with_a_model_toml_is_not_a_models_folder(tmp_path, monkeypatch):
+    """A validator written in a file at the top of a repository that happens to hold a
+    ``model.toml``: the repository is not read and the step has no model."""
+    (tmp_path / ".git").mkdir()
+    (tmp_path / ".git" / "HEAD").write_text("ref: refs/heads/main\n")
+    (tmp_path / "model.toml").write_text('name = "my-thing"\nversion = "0.1.0"\n')
+    (tmp_path / "own_chain_validators.py").write_text(MODEL_SOURCE)
+    monkeypatch.syspath_prepend(str(tmp_path))
+    monkeypatch.delitem(sys.modules, "own_chain_validators", raising=False)
+    module = importlib.import_module("own_chain_validators")
+    try:
+        assert step_model(module.ValidateDemo()) is None
+    finally:
+        sys.modules.pop("own_chain_validators", None)

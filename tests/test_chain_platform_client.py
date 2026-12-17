@@ -638,3 +638,25 @@ def test_a_value_that_is_not_finite_is_refused_and_not_sent():
     with PlatformClient(BASE, "key", adapter=seen) as client, pytest.raises(ValueError):
         client.finish_run("run-1", series=[{"rows": float("nan")}])
     assert seen.requests == []
+
+
+def test_a_redirect_is_not_followed_and_says_where_it_led():
+    """Following one would send the request again without its query, and that is where a
+    dry run says that nothing may be stored."""
+
+    def moved(request: Request) -> requests.Response:
+        answer = reply(308)
+        answer.headers["Location"] = "https://elsewhere.test/platform/v3/timeseries/write"
+        return answer
+
+    seen = FakePlatform(moved)
+    points = pl.DataFrame(
+        {"valid_time": [datetime(2026, 12, 1, tzinfo=UTC)], "value": [1.0], "annotation": [None]},
+        schema=POINTS_SCHEMA,
+    )
+    with PlatformClient(BASE, "key", adapter=seen) as client, pytest.raises(PlatformError) as refused:
+        client.write_series(RECORD, "ws.physical", unit="m/s", points=points, tags={}, check_only=True)
+    assert len(seen.requests) == 1
+    assert refused.value.status == 308
+    assert "redirects to https://elsewhere.test/platform/v3/timeseries/write" in str(refused.value)
+    assert "not followed" in str(refused.value)

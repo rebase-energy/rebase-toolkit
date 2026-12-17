@@ -391,3 +391,22 @@ def test_without_what_the_extra_installs_it_says_what_to_install():
     )
     done = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     assert 'pip install "rebase-toolkit[validation]"' in done.stdout
+
+
+def test_a_key_with_a_line_break_around_it_is_used_without_it(platform):
+    _run(platform, api_key="  key\n")
+    assert {request.headers["Authorization"] for request in platform.adapter.requests} == {"ApiKey key"}
+
+
+@pytest.mark.parametrize("key", ["SECRET\nKEY123", "SECRET KEY123", "SECRET\x00KEY123", "SECRETKEY123 é"])
+def test_a_key_that_cannot_be_one_is_refused_without_being_repeated(platform, key):
+    with pytest.raises(ValueError, match="REBASE_PLATFORM_API_KEY") as refused:
+        _run(platform, api_key=key)
+    assert "SECRET" not in str(refused.value) and "KEY123" not in str(refused.value)
+    assert platform.adapter.requests == []
+
+
+def test_a_key_from_the_environment_with_a_line_break_is_used_without_it(platform, monkeypatch):
+    monkeypatch.setenv("REBASE_PLATFORM_API_KEY", "key\n")
+    _run(platform, api_key=None)
+    assert platform.adapter.requests[0].headers["Authorization"] == "ApiKey key"

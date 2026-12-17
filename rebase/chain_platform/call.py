@@ -147,6 +147,11 @@ def _window(days: int | None, start: datetime | None, end: datetime | None) -> t
     return start, end
 
 
+def _may_be_a_key(key: str) -> bool:
+    """Whether ``key`` can be sent as a header at all: visible ASCII and nothing else."""
+    return key.isascii() and key.isprintable() and " " not in key
+
+
 def run_on_platform(
     chain: ModelChain,
     *,
@@ -179,9 +184,15 @@ def run_on_platform(
         raise ValueError("give the chain a name of its own: its series and its runs are recognised by it")
     if chain.quantity == UNSPECIFIED:
         raise ValueError("give the chain a quantity: its series are found by it")
-    key = api_key or os.environ.get(API_KEY_ENV)
+    key = (api_key or os.environ.get(API_KEY_ENV) or "").strip()  # a pasted key often ends in a line break
     if not key:
         raise ValueError(f"set {API_KEY_ENV} to a platform API key of the workspace, or pass api_key")
+    if not _may_be_a_key(key):
+        # Said here, without the key: the network library's own refusal repeats it.
+        raise ValueError(
+            f"{API_KEY_ENV} (or api_key) is not a platform API key: it holds a space, a line break"
+            " or another character a key cannot have"
+        )
     base = api_base or os.environ.get(API_BASE_ENV) or DEFAULT_API_BASE
     say = say or _to_stderr
 

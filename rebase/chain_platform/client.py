@@ -406,7 +406,17 @@ class PlatformClient:
             data=None if json is None else _encoded(json),
             headers=None if json is None else {"Content-Type": "application/json"},
             timeout=self._timeout if timeout is None else timeout,
+            # A redirect is never followed: the request would be sent again, key and body,
+            # to an address the caller did not give, and a ``Location`` without the query
+            # would drop what says that a dry run stores nothing.
+            allow_redirects=False,
         )
+        if response.is_redirect or response.is_permanent_redirect:
+            raise PlatformError(
+                response.status_code,
+                f"the address redirects to {response.headers.get('Location')}, which is not followed:"
+                " give the platform's own address as the API base",
+            )
         if response.status_code >= 400:
             try:
                 answer = _read(response)
