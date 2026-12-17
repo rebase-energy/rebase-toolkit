@@ -112,6 +112,15 @@ class ValidatorInput:
 
 
 @dataclass(frozen=True)
+class UnusableInput:
+    """A series a validator may ask for that is there but cannot be used, and why: two
+    series for the quantity, a read that failed, a unit that cannot be converted. Given to
+    ``ModelChain.run`` in place of the series, it fails the step that asks for it."""
+
+    reason: str
+
+
+@dataclass(frozen=True)
 class SeriesContext:
     """What is known about the series being validated."""
 
@@ -468,11 +477,17 @@ class ModelChain:
         series: pl.DataFrame,
         *,
         asset: Mapping[str, Any] | None = None,
-        inputs: Mapping[str, pl.DataFrame] | None = None,
+        inputs: Mapping[str, pl.DataFrame | UnusableInput] | None = None,
+        quantity: Quantity | None = None,
     ) -> list[StepOutcome]:
         """Run every step on ``series`` and return one outcome per step. Nothing is read or
-        stored, and ``series`` is left as it is. ``inputs`` holds the other series the
-        validators may ask for, by quantity id."""
+        stored, and ``series`` is left as it is.
+
+        ``inputs`` holds the other series the validators may ask for, by quantity id. One
+        that is there but cannot be used is given as an ``UnusableInput``: the step that
+        asks for it fails with its reason, required or not, and the steps after it do not
+        run. ``quantity`` is what the validators are told the series measures, for this
+        run; without it, the chain's own."""
         pl = _polars()
         problem = _frame_problem(series, _series_schema(), "the series")
         if problem is not None:
@@ -485,14 +500,25 @@ class ModelChain:
             if failed is not None:
                 outcomes.append(StepOutcome(name, "not-run", f'step "{failed}" failed'))
                 continue
+            others: dict[str, pl.DataFrame] = {}
+            unusable: str | None = None
+            for key, item in model.inputs.items():
+                found = inputs.get(item.quantity)
+                if isinstance(found, UnusableInput):
+                    unusable = f"{key} ({item.quantity}): {found.reason}"
+                    break
+                if found is not None:
+                    others[key] = found
+            if unusable is not None:
+                failed = name
+                outcomes.append(StepOutcome(name, "failed", unusable))
+                continue
             needs = [key for key, item in model.inputs.items() if item.required and item.quantity not in inputs]
             if needs:
                 outcomes.append(StepOutcome(name, "skipped", f"needs {', '.join(needs)}, which was not given"))
                 continue
             context = SeriesContext(
-                quantity=self.quantity,
-                asset=asset or {},
-                others={key: inputs[item.quantity] for key, item in model.inputs.items() if item.quantity in inputs},
+                quantity=quantity if quantity is not None else self.quantity, asset=asset or {}, others=others
             )
             try:
                 result = model.validate(current, context)
