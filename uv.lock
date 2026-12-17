@@ -438,6 +438,30 @@ wheels = [
 ]
 
 [[package]]
+name = "flexcache"
+version = "0.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/55/b0/8a21e330561c65653d010ef112bf38f60890051d244ede197ddaa08e50c1/flexcache-0.3.tar.gz", hash = "sha256:18743bd5a0621bfe2cf8d519e4c3bfdf57a269c15d1ced3fb4b64e0ff4600656", size = 15816, upload-time = "2024-03-09T03:21:07.555Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/27/cd/c883e1a7c447479d6e13985565080e3fea88ab5a107c21684c813dba1875/flexcache-0.3-py3-none-any.whl", hash = "sha256:d43c9fea82336af6e0115e308d9d33a185390b8346a017564611f1466dcd2e32", size = 13263, upload-time = "2024-03-09T03:21:05.635Z" },
+]
+
+[[package]]
+name = "flexparser"
+version = "0.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/82/99/b4de7e39e8eaf8207ba1a8fa2241dd98b2ba72ae6e16960d8351736d8702/flexparser-0.4.tar.gz", hash = "sha256:266d98905595be2ccc5da964fe0a2c3526fbbffdc45b65b3146d75db992ef6b2", size = 31799, upload-time = "2024-11-07T02:00:56.249Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fe/5e/3be305568fe5f34448807976dc82fc151d76c3e0e03958f34770286278c1/flexparser-0.4-py3-none-any.whl", hash = "sha256:3738b456192dcb3e15620f324c447721023c0293f6af9955b481e91d00179846", size = 27625, upload-time = "2024-11-07T02:00:54.523Z" },
+]
+
+[[package]]
 name = "fsspec"
 version = "2026.4.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1200,6 +1224,21 @@ wheels = [
 ]
 
 [[package]]
+name = "pint"
+version = "0.26.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "flexcache" },
+    { name = "flexparser" },
+    { name = "platformdirs" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d3/b0/cef9c8913ebe959d97b2d57b1fc2a77a4291c4f2bd4dc3fe4d3313c938ea/pint-0.26.2.tar.gz", hash = "sha256:391e5d2fc01fdb121c113b8eb47386688575542c1f5144c465ff318bf5133573", size = 295834, upload-time = "2026-10-19T19:49:31.845Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b7/d5/01ea71591a29e88926582e3ca7ed32f8b933e9ebc99187a7ab100587242d/pint-0.26.2-py3-none-any.whl", hash = "sha256:c94124cdb19baa1a84bb65c8bb9a620a9636b9b9cd80f32f30ad7ff795ea2eb8", size = 351853, upload-time = "2026-10-19T19:49:29.966Z" },
+]
+
+[[package]]
 name = "platformdirs"
 version = "4.10.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1843,6 +1882,7 @@ all = [
     { name = "hillclimb", extra = ["emflow"], marker = "extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb' and (extra == 'extra-14-rebase-toolkit-snowflake' or extra == 'extra-14-rebase-toolkit-sources')" },
     { name = "huggingface-hub" },
     { name = "pandas" },
+    { name = "pint" },
     { name = "polars" },
     { name = "pyarrow" },
     { name = "pyodbc" },
@@ -1891,12 +1931,14 @@ sources = [
     { name = "snowflake-connector-python", extra = ["pandas"], marker = "extra == 'extra-14-rebase-toolkit-sources' or (extra == 'extra-14-rebase-toolkit-all' or extra == 'extra-14-rebase-toolkit-hillclimb') and extra == 'extra-14-rebase-toolkit-snowflake'" },
 ]
 validation = [
+    { name = "pint" },
     { name = "polars" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "pillow" },
+    { name = "pint" },
     { name = "polars" },
     { name = "pytest" },
     { name = "ruff" },
@@ -1920,6 +1962,8 @@ requires-dist = [
     { name = "pandas", marker = "extra == 'databricks'", specifier = ">=2.0" },
     { name = "pandas", marker = "extra == 'fabric'", specifier = ">=2.0" },
     { name = "pandas", marker = "extra == 'snowflake'", specifier = ">=2.0" },
+    { name = "pint", marker = "extra == 'all'", specifier = ">=0.24" },
+    { name = "pint", marker = "extra == 'validation'", specifier = ">=0.24" },
     { name = "polars", marker = "extra == 'all'", specifier = ">=1.30" },
     { name = "polars", marker = "extra == 'validation'", specifier = ">=1.30" },
     { name = "pyarrow", marker = "extra == 'databricks'", specifier = ">=14.0" },
@@ -1946,6 +1990,7 @@ provides-extras = ["data", "huggingface", "modeling", "hillclimb", "validation",
 [package.metadata.requires-dev]
 dev = [
     { name = "pillow", specifier = ">=12.2.0" },
+    { name = "pint", specifier = ">=0.24" },
     { name = "polars", specifier = ">=1.30" },
     { name = "pytest", specifier = ">=8.0.0" },
     { name = "ruff", specifier = ">=0.8.0" },
