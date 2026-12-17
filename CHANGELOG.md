@@ -33,6 +33,18 @@
   is yours to read and change. `rebase status` recognises each copy by its files: unchanged,
   changed, or your own. `rebase update` merges a newer version with your changes and leaves
   the result for you to review; lines changed on both sides get Git's conflict markers.
+- **`ModelChain.run_on_platform(...)`: run a chain on the series of a platform workspace.**
+  With a platform API key in `REBASE_PLATFORM_API_KEY`, `chain.run_on_platform(days=7)` finds
+  every series tagged with the chain's quantity in the key's workspace, converts it to the
+  quantity's unit, runs the chain and reports what each step did; nothing is stored.
+  `mode="write"` stores each step's result as a series of its own on the same asset, named
+  `<source>.<step name>`, with its flags as annotations, and records the run on the platform
+  together with each step's model (name, version and fingerprint, for a model copied with
+  `rebase add`). Inside a workflow step a dry run is recorded too, under the toolkit run's id.
+  The report prints for a terminal and has `failed`, `raise_for_failures()` and `to_dict()`.
+  A first version: the call, the report and the names and tags of the result series are open
+  to change. `ModelChain.run` also takes `quantity=` and, in `inputs`, an `rb.UnusableInput`
+  for a series that is there and cannot be used. The `validation` extra now installs pint.
 - **`rb.Validator` and `rb.ModelChain`: check a time series value by value.** A validator
   declares its settings with `rb.setting(...)` and returns an `rb.CleaningResult`: the
   cleaned series, and a flag with a reason for every finding. A chain runs several in

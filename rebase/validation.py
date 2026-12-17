@@ -45,7 +45,11 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal, Union, get_args, get_o
 from rebase._optional import optional_module
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     import polars as pl
+
+    from rebase.chain_platform import PlatformRunReport
 
 
 def _polars() -> Any:
@@ -533,3 +537,41 @@ class ModelChain:
             current, flags = result.cleaned, pl.concat([flags, own])
             outcomes.append(StepOutcome(name, "ran", result=CleaningResult(current, flags), flagged=own.height))
         return outcomes
+
+    def run_on_platform(
+        self,
+        *,
+        days: int | None = None,
+        start: datetime | None = None,
+        end: datetime | None = None,
+        as_of: datetime | None = None,
+        mode: Literal["dryrun", "write"] = "dryrun",
+        api_key: str | None = None,
+        api_base: str | None = None,
+    ) -> PlatformRunReport:
+        """Run the chain on a Rebase platform workspace: on every series there that is
+        tagged with the chain's quantity. A first version, open to change.
+
+        - ``days``: the window, this many days back from now. Or ``start`` (and ``end``,
+          which is now when left out) instead. One of the two is needed.
+        - ``mode``: ``"dryrun"`` (the default) stores nothing: each step's result is placed
+          as a write would place it, and the platform is asked what writing it would run
+          into. ``"write"`` stores each step's result as a series of its own on the same
+          asset, named ``<source>.<step name>``.
+        - ``as_of``: read the source as it was known at that time. Dry run only.
+        - ``api_key`` and ``api_base``: the platform API key and address. Without them, the
+          environment's ``REBASE_PLATFORM_API_KEY`` and ``REBASE_PLATFORM_API_BASE``, and
+          the hosted platform for the address. The workspace is the one the key belongs to.
+
+        The chain needs a name of its own and a quantity the platform has: the platform's
+        unit and limits for it are what the validators get. The report says, per series,
+        what became of each step; print it, or use ``failed``, ``raise_for_failures()`` and
+        ``to_dict()``. A failure for one series does not stop the others, and is not raised.
+
+        Needs the ``validation`` extra. ``rebase.chain_platform`` has the whole of it.
+        """
+        from rebase import chain_platform
+
+        return chain_platform.run_on_platform(
+            self, days=days, start=start, end=end, as_of=as_of, mode=mode, api_key=api_key, api_base=api_base
+        )
