@@ -5,8 +5,8 @@
         name="clean-wind-speed",
         quantity="wind-speed",
     )
-    print(wind_speed.run_on_platform(days=7))                  # a dry run: stores nothing
-    print(wind_speed.run_on_platform(days=7, mode="write"))
+    print(wind_speed.remote(days=7))                  # a dry run: stores nothing
+    print(wind_speed.remote(days=7, mode="write"))
 
 The workspace is the one the platform API key belongs to (``REBASE_PLATFORM_API_KEY``, and
 ``REBASE_PLATFORM_API_BASE`` for a platform that is not the hosted one). A run finds every
@@ -28,8 +28,8 @@ from rebase._optional import optional_module
 for _needed in ("polars", "pint"):
     optional_module(_needed, "validation")
 
-from rebase.chain_platform.call import PlatformRunReport, run_on_platform  # noqa: E402
+from rebase.chain_platform.call import PlatformRunReport, remote  # noqa: E402
 from rebase.chain_platform.client import PlatformError  # noqa: E402
 from rebase.chain_platform.run import SeriesReport, StepReport  # noqa: E402
 
-__all__ = ["PlatformError", "PlatformRunReport", "SeriesReport", "StepReport", "run_on_platform"]
+__all__ = ["PlatformError", "PlatformRunReport", "SeriesReport", "StepReport", "remote"]

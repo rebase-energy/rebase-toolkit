@@ -538,7 +538,7 @@ class ModelChain:
             outcomes.append(StepOutcome(name, "ran", result=CleaningResult(current, flags), flagged=own.height))
         return outcomes
 
-    def run_on_platform(
+    def remote(
         self,
         *,
         days: int | None = None,
@@ -549,8 +549,13 @@ class ModelChain:
         api_key: str | None = None,
         api_base: str | None = None,
     ) -> PlatformRunReport:
-        """Run the chain on a Rebase platform workspace: on every series there that is
-        tagged with the chain's quantity. A first version, open to change.
+        """Run the chain in its workspace: on every series of the Rebase platform workspace
+        that is tagged with the chain's quantity. ``run`` is the same chain on a series you
+        hand it, here and reading nothing. A first version, open to change, the name too.
+
+        For now the chain runs here, in this process, reading and writing the workspace with
+        the platform key; once a chain can be deployed it is meant to run in the workspace
+        itself, as ``.remote()`` on a toolkit function does.
 
         - ``days``: the window, this many days back from now. Or ``start`` (and ``end``,
           which is now when left out) instead. One of the two is needed.
@@ -572,6 +577,6 @@ class ModelChain:
         """
         from rebase import chain_platform
 
-        return chain_platform.run_on_platform(
+        return chain_platform.remote(
             self, days=days, start=start, end=end, as_of=as_of, mode=mode, api_key=api_key, api_base=api_base
         )

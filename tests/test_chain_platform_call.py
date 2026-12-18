@@ -1,4 +1,4 @@
-"""``chain.run_on_platform(...)`` from the outside: one chain, one workspace on a fake platform."""
+"""``chain.remote(...)`` from the outside: one chain, one workspace on a fake platform."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import requests
 
 import rebase as rb
 from rebase import chain_platform
-from rebase.chain_platform import PlatformRunReport, run_on_platform
+from rebase.chain_platform import PlatformRunReport, remote
 from rebase.chain_platform.client import PlatformError
 from tests.chain_platform_fakes import FakePlatform, Request, body, reply
 
@@ -123,7 +123,7 @@ def platform(monkeypatch: pytest.MonkeyPatch) -> Platform:
 
 def _run(platform: Platform, chain: rb.ModelChain = CHAIN, **arguments: Any) -> PlatformRunReport:
     given: dict[str, Any] = {"days": 7, "api_key": "key", "api_base": BASE} | arguments
-    return run_on_platform(chain, adapter=platform.adapter, **given)
+    return remote(chain, adapter=platform.adapter, **given)
 
 
 def test_a_dry_run_reports_and_stores_nothing(platform):
@@ -209,7 +209,7 @@ def test_a_run_as_of_is_not_recorded_and_reads_the_source_as_it_was_known(platfo
 def test_the_key_and_the_address_come_from_the_environment(platform, monkeypatch):
     monkeypatch.setenv("REBASE_PLATFORM_API_KEY", "env-key")
     monkeypatch.setenv("REBASE_PLATFORM_API_BASE", BASE)
-    run_on_platform(CHAIN, days=7, adapter=platform.adapter)
+    remote(CHAIN, days=7, adapter=platform.adapter)
     assert platform.adapter.requests[0].headers["Authorization"] == "ApiKey env-key"
 
 
@@ -226,7 +226,7 @@ def test_without_an_address_it_is_the_hosted_platform(monkeypatch):
     monkeypatch.delenv("REBASE_PLATFORM_API_BASE", raising=False)
     monkeypatch.setattr("rebase.chain_platform.call.PlatformClient", client)
     with pytest.raises(Stop):
-        run_on_platform(CHAIN, days=7, api_key="key")
+        remote(CHAIN, days=7, api_key="key")
     assert seen == ["https://api-v3.rebase.energy/platform/v3"]
 
 
@@ -371,8 +371,8 @@ def test_the_report_as_data_is_plain_json(platform):
 
 def test_the_chains_own_method_passes_everything_on(monkeypatch):
     seen: list[tuple[Any, dict[str, Any]]] = []
-    monkeypatch.setattr(chain_platform, "run_on_platform", lambda chain, **given: seen.append((chain, given)) or "r")
-    assert CHAIN.run_on_platform(days=3, mode="write", api_key="k", api_base=BASE) == "r"
+    monkeypatch.setattr(chain_platform, "remote", lambda chain, **given: seen.append((chain, given)) or "r")
+    assert CHAIN.remote(days=3, mode="write", api_key="k", api_base=BASE) == "r"
     assert seen == [
         (
             CHAIN,

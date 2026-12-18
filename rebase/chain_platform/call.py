@@ -152,7 +152,7 @@ def _may_be_a_key(key: str) -> bool:
     return key.isascii() and key.isprintable() and " " not in key
 
 
-def run_on_platform(
+def remote(
     chain: ModelChain,
     *,
     days: int | None = None,
@@ -166,7 +166,7 @@ def run_on_platform(
     adapter: BaseAdapter | None = None,
 ) -> PlatformRunReport:
     """Run ``chain`` on every series tagged with its quantity in the workspace the platform
-    key belongs to. ``ModelChain.run_on_platform`` is this call; its docstring says what the
+    key belongs to. ``ModelChain.remote`` is this call; its docstring says what the
     arguments mean.
 
     ``say`` takes what the run has to say apart from its report (that it could not be

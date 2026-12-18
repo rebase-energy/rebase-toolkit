@@ -33,10 +33,12 @@
   is yours to read and change. `rebase status` recognises each copy by its files: unchanged,
   changed, or your own. `rebase update` merges a newer version with your changes and leaves
   the result for you to review; lines changed on both sides get Git's conflict markers.
-- **`ModelChain.run_on_platform(...)`: run a chain on the series of a platform workspace.**
-  With a platform API key in `REBASE_PLATFORM_API_KEY`, `chain.run_on_platform(days=7)` finds
+- **`ModelChain.remote(...)`: run a chain on the series of a platform workspace.**
+  With a platform API key in `REBASE_PLATFORM_API_KEY`, `chain.remote(days=7)` finds
   every series tagged with the chain's quantity in the key's workspace, converts it to the
   quantity's unit, runs the chain and reports what each step did; nothing is stored.
+  `run` is the same chain on a series you hand it; `remote` is the chain in its workspace. For
+  now it runs in your own process with the platform key, until a chain can be deployed.
   `mode="write"` stores each step's result as a series of its own on the same asset, named
   `<source>.<step name>`, with its flags as annotations, and records the run on the platform
   together with each step's model (name, version and fingerprint, for a model copied with
