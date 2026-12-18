@@ -400,6 +400,7 @@ KNOWN_PERMISSIONS = frozenset(
         "problems:write",
         "shell:execute",
         "asgi:source_token",
+        "repo_connections:promote",
     }
 )
 
