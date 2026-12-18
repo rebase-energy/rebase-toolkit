@@ -214,3 +214,65 @@ def test_the_sdk_imports_without_polars_and_names_the_extra() -> None:
         "else: raise SystemExit('ran without polars')\n"
     )
     subprocess.run([sys.executable, "-c", script], check=True, timeout=120)
+
+
+# --- an input that cannot be used, and a quantity given to a run
+
+
+class Passes(rb.Validator):
+    id = "passes"
+    title = "Passes"
+
+    def validate(self, series: pl.DataFrame, context: rb.SeriesContext) -> rb.CleaningResult:
+        return rb.CleaningResult(series, rb.empty_flags())
+
+
+class NeedsWind(Passes):
+    id = "needs_wind"
+    title = "Needs wind"
+    inputs = {"wind": rb.ValidatorInput("wind-speed")}
+
+
+class MayUseWind(Passes):
+    id = "may_use_wind"
+    title = "May use wind"
+    inputs = {"wind": rb.ValidatorInput("wind-speed", required=False)}
+
+
+def test_an_input_that_cannot_be_used_fails_its_step_and_stops_the_chain() -> None:
+    chain = rb.ModelChain([Passes(name="first"), NeedsWind(name="second"), Passes(name="third")], name="c")
+    outcomes = chain.run(
+        make_series([1.0]), inputs={"wind-speed": rb.UnusableInput("this asset has 2 series for it: a, b")}
+    )
+    assert [(o.name, o.status) for o in outcomes] == [("first", "ran"), ("second", "failed"), ("third", "not-run")]
+    assert outcomes[1].reason == "wind (wind-speed): this asset has 2 series for it: a, b"
+    assert outcomes[2].reason == 'step "second" failed'
+
+
+def test_an_optional_input_that_cannot_be_used_fails_its_step_too() -> None:
+    chain = rb.ModelChain([MayUseWind(name="only")], name="c")
+    [outcome] = chain.run(make_series([1.0]), inputs={"wind-speed": rb.UnusableInput("read failed")})
+    assert (outcome.status, outcome.reason) == ("failed", "wind (wind-speed): read failed")
+
+
+def test_an_input_that_cannot_be_used_is_nothing_to_a_step_that_does_not_ask_for_it() -> None:
+    chain = rb.ModelChain([Passes(name="only")], name="c")
+    [outcome] = chain.run(make_series([1.0]), inputs={"wind-speed": rb.UnusableInput("read failed")})
+    assert outcome.status == "ran"
+
+
+def test_a_quantity_given_to_run_is_the_one_the_validators_get() -> None:
+    seen: list[rb.Quantity] = []
+
+    class Sees(Passes):
+        id = "sees"
+        title = "Sees"
+
+        def validate(self, series: pl.DataFrame, context: rb.SeriesContext) -> rb.CleaningResult:
+            seen.append(context.quantity)
+            return super().validate(series, context)
+
+    chain = rb.ModelChain([Sees(name="only")], name="c", quantity="wind-speed")
+    chain.run(make_series([1.0]), quantity=rb.Quantity("wind-speed", "m/s", 0.0, 40.0))
+    chain.run(make_series([1.0]))
+    assert [q.maximum for q in seen] == [40.0, 70.0]

@@ -45,7 +45,11 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal, Union, get_args, get_o
 from rebase._optional import optional_module
 
 if TYPE_CHECKING:
+    from datetime import datetime
+
     import polars as pl
+
+    from rebase.chain_platform import PlatformRunReport
 
 
 def _polars() -> Any:
@@ -109,6 +113,15 @@ class ValidatorInput:
     quantity: str
     # False: the validator runs without it when there is no such series.
     required: bool = True
+
+
+@dataclass(frozen=True)
+class UnusableInput:
+    """A series a validator may ask for that is there but cannot be used, and why: two
+    series for the quantity, a read that failed, a unit that cannot be converted. Given to
+    ``ModelChain.run`` in place of the series, it fails the step that asks for it."""
+
+    reason: str
 
 
 @dataclass(frozen=True)
@@ -468,11 +481,17 @@ class ModelChain:
         series: pl.DataFrame,
         *,
         asset: Mapping[str, Any] | None = None,
-        inputs: Mapping[str, pl.DataFrame] | None = None,
+        inputs: Mapping[str, pl.DataFrame | UnusableInput] | None = None,
+        quantity: Quantity | None = None,
     ) -> list[StepOutcome]:
         """Run every step on ``series`` and return one outcome per step. Nothing is read or
-        stored, and ``series`` is left as it is. ``inputs`` holds the other series the
-        validators may ask for, by quantity id."""
+        stored, and ``series`` is left as it is.
+
+        ``inputs`` holds the other series the validators may ask for, by quantity id. One
+        that is there but cannot be used is given as an ``UnusableInput``: the step that
+        asks for it fails with its reason, required or not, and the steps after it do not
+        run. ``quantity`` is what the validators are told the series measures, for this
+        run; without it, the chain's own."""
         pl = _polars()
         problem = _frame_problem(series, _series_schema(), "the series")
         if problem is not None:
@@ -485,14 +504,25 @@ class ModelChain:
             if failed is not None:
                 outcomes.append(StepOutcome(name, "not-run", f'step "{failed}" failed'))
                 continue
+            others: dict[str, pl.DataFrame] = {}
+            unusable: str | None = None
+            for key, item in model.inputs.items():
+                found = inputs.get(item.quantity)
+                if isinstance(found, UnusableInput):
+                    unusable = f"{key} ({item.quantity}): {found.reason}"
+                    break
+                if found is not None:
+                    others[key] = found
+            if unusable is not None:
+                failed = name
+                outcomes.append(StepOutcome(name, "failed", unusable))
+                continue
             needs = [key for key, item in model.inputs.items() if item.required and item.quantity not in inputs]
             if needs:
                 outcomes.append(StepOutcome(name, "skipped", f"needs {', '.join(needs)}, which was not given"))
                 continue
             context = SeriesContext(
-                quantity=self.quantity,
-                asset=asset or {},
-                others={key: inputs[item.quantity] for key, item in model.inputs.items() if item.quantity in inputs},
+                quantity=quantity if quantity is not None else self.quantity, asset=asset or {}, others=others
             )
             try:
                 result = model.validate(current, context)
@@ -507,3 +537,46 @@ class ModelChain:
             current, flags = result.cleaned, pl.concat([flags, own])
             outcomes.append(StepOutcome(name, "ran", result=CleaningResult(current, flags), flagged=own.height))
         return outcomes
+
+    def remote(
+        self,
+        *,
+        days: int | None = None,
+        start: datetime | None = None,
+        end: datetime | None = None,
+        as_of: datetime | None = None,
+        mode: Literal["dryrun", "write"] = "dryrun",
+        api_key: str | None = None,
+        api_base: str | None = None,
+    ) -> PlatformRunReport:
+        """Run the chain in its workspace: on every series of the Rebase platform workspace
+        that is tagged with the chain's quantity. ``run`` is the same chain on a series you
+        hand it, here and reading nothing. A first version, open to change, the name too.
+
+        For now the chain runs here, in this process, reading and writing the workspace with
+        the platform key; once a chain can be deployed it is meant to run in the workspace
+        itself, as ``.remote()`` on a toolkit function does.
+
+        - ``days``: the window, this many days back from now. Or ``start`` (and ``end``,
+          which is now when left out) instead. One of the two is needed.
+        - ``mode``: ``"dryrun"`` (the default) stores nothing: each step's result is placed
+          as a write would place it, and the platform is asked what writing it would run
+          into. ``"write"`` stores each step's result as a series of its own on the same
+          asset, named ``<source>.<step name>``.
+        - ``as_of``: read the source as it was known at that time. Dry run only.
+        - ``api_key`` and ``api_base``: the platform API key and address. Without them, the
+          environment's ``REBASE_PLATFORM_API_KEY`` and ``REBASE_PLATFORM_API_BASE``, and
+          the hosted platform for the address. The workspace is the one the key belongs to.
+
+        The chain needs a name of its own and a quantity the platform has: the platform's
+        unit and limits for it are what the validators get. The report says, per series,
+        what became of each step; print it, or use ``failed``, ``raise_for_failures()`` and
+        ``to_dict()``. A failure for one series does not stop the others, and is not raised.
+
+        Needs the ``validation`` extra. ``rebase.chain_platform`` has the whole of it.
+        """
+        from rebase import chain_platform
+
+        return chain_platform.remote(
+            self, days=days, start=start, end=end, as_of=as_of, mode=mode, api_key=api_key, api_base=api_base
+        )
